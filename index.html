@@ -94,7 +94,7 @@ const $=id=>document.getElementById(id);
 function makeAudio(){
  const AC=window.AudioContext||window.webkitAudioContext;
  if(!AC){$('musicLabel').textContent='Audio is not supported in this browser.';return false}
- if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=0.0001;master.connect(audioCtx.destination)}
+ if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=0;master.connect(audioCtx.destination)}
  return true;
 }
 function tone(freq,when,duration,volume,type='sine'){
@@ -107,14 +107,14 @@ function playStep(){
  if(!playing||!audioCtx)return;
  const s=stations[station],now=audioCtx.currentTime;
  const chord=[s.notes[step%4],s.notes[(step+2)%4],s.notes[(step+1)%4]];
- tone(chord[0]/2,now,3.8,.035,'sine');tone(chord[1]/2,now,3.2,.018,'triangle');
- tone(chord[2],now+.08,1.8,.022,'sine');
- if(step%2===0)tone(chord[0]*2,now+.22,1.1,.012,'sine');
+ tone(chord[0]/2,now,3.8,.16,'sine');tone(chord[1]/2,now,3.2,.09,'triangle');
+ tone(chord[2],now+.08,1.8,.10,'sine');
+ if(step%2===0)tone(chord[0]*2,now+.22,1.1,.045,'sine');
  step++;
 }
 async function startRadio(){
  if(!makeAudio())return;
- try{await audioCtx.resume();playing=true;master.gain.cancelScheduledValues(audioCtx.currentTime);master.gain.setTargetAtTime(Number($('volumeTrack').value)/100*.32,audioCtx.currentTime,.35);$('musicToggle').textContent='Ⅱ';$('musicLabel').textContent='Playing · '+stations[station].title;document.querySelector('.music').classList.add('playing');playStep();loopTimer=setInterval(playStep,stations[station].tempo*4000)}catch(e){$('musicLabel').textContent='Tap play again to allow audio.'}
+ try{await audioCtx.resume();playing=true;master.gain.cancelScheduledValues(audioCtx.currentTime);master.gain.setTargetAtTime(Number($('volumeTrack').value)/100*.75,audioCtx.currentTime,.35);$('musicToggle').textContent='Ⅱ';$('musicLabel').textContent='Playing · '+stations[station].title;document.querySelector('.music').classList.add('playing');playStep();loopTimer=setInterval(playStep,stations[station].tempo*4000)}catch(e){$('musicLabel').textContent='Tap play again to allow audio.'}
 }
 function stopRadio(){playing=false;if(loopTimer){clearInterval(loopTimer);loopTimer=null}if(audioCtx&&master){master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.15)}$('musicToggle').textContent='▶';$('musicLabel').textContent='Paused · your quiet moment is waiting';document.querySelector('.music').classList.remove('playing')}
 function chooseStation(name){const wasPlaying=playing;if(playing)stopRadio();station=name;step=0;const s=stations[name];$('trackName').textContent=s.title;$('trackArtist').textContent=s.artist;$('albumArt').textContent=s.emoji;document.querySelectorAll('[data-station]').forEach(b=>b.classList.toggle('active',b.dataset.station===name));$('musicLabel').textContent='Selected · '+s.title;if(wasPlaying)startRadio()}
