@@ -4,31 +4,24 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#160d28"><title>Yash, It's Done Bro!</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px;background:radial-gradient(ellipse at 50% 0,#43205f,#130d22 65%);color:#fff;font-family:system-ui,Arial,sans-serif;display:grid;place-items:center}
-.wrap{width:min(1000px,100%);text-align:center}.poster{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:18px;box-shadow:0 22px 70px #0008;background:#241638}
-#posterFallback{display:block;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 22px 70px #0008}
-button{border:0;border-radius:14px;padding:14px 22px;background:linear-gradient(135deg,#a66cff,#6639c9);color:white;font-weight:900;font-size:15px;cursor:pointer;margin:18px 0}
-audio{display:none}.hint{font-size:13px;color:#c9bbdc;margin-top:8px}
-</style></head><body><main class="wrap">
-
-<div id="posterFallback" aria-label="Yash, it's done bro poster">
-<svg viewBox="0 0 960 640" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#160d28"/><stop offset=".55" stop-color="#45205f"/><stop offset="1" stop-color="#100d20"/></linearGradient><linearGradient id="gold"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#f4a63c"/></linearGradient></defs>
-<rect width="960" height="640" fill="url(#bg)"/><circle cx="480" cy="265" r="225" fill="#a66cff" opacity=".12"/>
-<text x="480" y="92" fill="#fff" font-size="54" font-weight="900" text-anchor="middle" font-family="Arial">YASH, IT'S DONE BRO!</text>
-<text x="480" y="137" fill="#e4caff" font-size="22" text-anchor="middle" font-family="Arial">THE AI HAS FINALLY DELIVERED</text>
-<!-- person -->
-<circle cx="300" cy="285" r="72" fill="#bd815f"/><path d="M228 278q8-100 145-70l18 52-30-17-17-22q-35 36-112 30z" fill="#17131b"/><path d="M242 341q58 42 117 0l57 34 27 166H155l30-165z" fill="#273c73"/><path d="M264 290q12 12 24 0m34 0q12 12 24 0" stroke="#24131b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M278 323q25 18 50 0" stroke="#642b2b" stroke-width="6" fill="none" stroke-linecap="round"/>
-<!-- robot -->
-<rect x="585" y="213" width="190" height="170" rx="38" fill="#d9e5f4" stroke="#8eabcf" stroke-width="8"/><rect x="615" y="258" width="130" height="55" rx="20" fill="#202a48"/><circle cx="650" cy="284" r="10" fill="#71eaff"/><circle cx="710" cy="284" r="10" fill="#71eaff"/><path d="M660 340h50" stroke="#7c8ca9" stroke-width="8" stroke-linecap="round"/><path d="M680 213v-35m0 0q-22-25 0-35 22 10 0 35" fill="none" stroke="#d9e5f4" stroke-width="9"/><rect x="555" y="390" width="250" height="125" rx="45" fill="#b6c8df"/><path d="M555 420l-52 55m302-55 52 55" stroke="#b6c8df" stroke-width="24" stroke-linecap="round"/>
-<path d="M424 300h95" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/><path d="M500 280l22 20-22 20" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="130" y="548" width="700" height="60" rx="25" fill="#fff" opacity=".1"/><text x="480" y="589" fill="url(#gold)" font-size="34" font-weight="900" text-anchor="middle" font-family="Arial">IT'S DONE, YASH. 😎</text>
-</svg></div>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 16px 40px;background:radial-gradient(ellipse at 50% 0,#482064,#130d22 70%);color:#fff;font-family:system-ui,Arial,sans-serif;display:flex;justify-content:center;align-items:center}
+.wrap{width:min(900px,100%);text-align:center}
+.poster{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 22px 70px #0009}
+.meme{margin:18px auto 4px;padding:15px 18px;max-width:720px;border:1px solid #9f67df66;border-radius:16px;background:#28183bcc;color:#f4eaff;font-size:clamp(15px,3.6vw,20px);font-weight:800;line-height:1.4}
+button{border:0;border-radius:16px;padding:16px 26px;background:linear-gradient(135deg,#b16cff,#6334c7);color:white;font-weight:900;font-size:17px;cursor:pointer;margin:18px 0 8px;box-shadow:0 9px 28px #8b4eff55}
+button:active{transform:scale(.98)}
+audio{display:none}
+.hint{font-size:13px;color:#c9bbdc;margin-top:5px}
+</style></head>
+<body><main class="wrap">
+<img class="poster" src="./yash-poster.webp" alt="Yash celebrating with an AI robot: Yash, it's done bro!">
+<div class="meme">WHEN YASH SAYS “2 MINUTES” AND THE AI FINISHES THE WHOLE THING 😂🔥</div>
 <button id="play" type="button">▶ Play full AI reply</button>
-<audio id="reply" preload="auto" style="display:none"><source src="https://raw.githubusercontent.com/ashishnaikbackup/Justfun/1a1225743b43f066e568e48665e3408009cba1b6/voice.mp3?cache=full-original-20261226" type="audio/mpeg">Audio not supported.</audio>
-<div class="hint">“It's done bro, it's done Yash..” 😎 · Full original recording</div>
+<audio id="reply" preload="auto"><source src="https://raw.githubusercontent.com/ashishnaikbackup/Justfun/1a1225743b43f066e568e48665e3408009cba1b6/voice.mp3?cache=full-original-20261226" type="audio/mpeg">Audio not supported.</audio>
+<div class="hint">“It's done bro, it's done Yash..” 😎</div>
 </main><script>
 const a=document.getElementById('reply'),b=document.getElementById('play');a.playbackRate=1;
-b.addEventListener('click',async()=>{try{if(a.paused){a.currentTime=0;await a.play();b.textContent='⏸ Pause reply'}else{a.pause();b.textContent='▶ Play full AI reply'}}catch(e){b.textContent='Use the audio controls below'}});
+b.addEventListener('click',async()=>{try{if(a.paused){a.currentTime=0;await a.play();b.textContent='⏸ Pause reply'}else{a.pause();b.textContent='▶ Play full AI reply'}}catch(e){b.textContent='Tap to try playing again'}});
 a.addEventListener('ended',()=>b.textContent='▶ Play full AI reply');
 </script></body></html>
