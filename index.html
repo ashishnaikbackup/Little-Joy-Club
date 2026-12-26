@@ -8,7 +8,7 @@
 .wrap{width:min(1000px,100%);text-align:center}.poster{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:18px;box-shadow:0 22px 70px #0008;background:#241638}
 #posterFallback{display:block;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 22px 70px #0008}
 button{border:0;border-radius:14px;padding:14px 22px;background:linear-gradient(135deg,#a66cff,#6639c9);color:white;font-weight:900;font-size:15px;cursor:pointer;margin:18px 0}
-audio{display:block;width:min(520px,100%);margin:10px auto}.hint{font-size:13px;color:#c9bbdc;margin-top:8px}
+audio{display:none}.hint{font-size:13px;color:#c9bbdc;margin-top:8px}
 </style></head><body><main class="wrap">
 
 <div id="posterFallback" aria-label="Yash, it's done bro poster">
@@ -25,7 +25,7 @@ audio{display:block;width:min(520px,100%);margin:10px auto}.hint{font-size:13px;
 <rect x="130" y="548" width="700" height="60" rx="25" fill="#fff" opacity=".1"/><text x="480" y="589" fill="url(#gold)" font-size="34" font-weight="900" text-anchor="middle" font-family="Arial">IT'S DONE, YASH. 😎</text>
 </svg></div>
 <button id="play" type="button">▶ Play full AI reply</button>
-<audio id="reply" controls preload="auto"><source src="https://raw.githubusercontent.com/ashishnaikbackup/Justfun/1a1225743b43f066e568e48665e3408009cba1b6/voice.mp3?cache=full-original-20261226" type="audio/mpeg">Audio not supported.</audio>
+<audio id="reply" preload="auto" style="display:none"><source src="https://raw.githubusercontent.com/ashishnaikbackup/Justfun/1a1225743b43f066e568e48665e3408009cba1b6/voice.mp3?cache=full-original-20261226" type="audio/mpeg">Audio not supported.</audio>
 <div class="hint">“It's done bro, it's done Yash..” 😎 · Full original recording</div>
 </main><script>
 const a=document.getElementById('reply'),b=document.getElementById('play');a.playbackRate=1;
