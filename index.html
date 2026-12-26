@@ -2,26 +2,69 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#160d28"><title>Yash, It's Done Bro!</title>
+<meta name="theme-color" content="#101014">
+<meta name="description" content="A tiny corner of the internet built to make your day a little better.">
+<title>Little Joy Club — Good things live here</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:24px 16px 40px;background:radial-gradient(ellipse at 50% 0,#482064,#130d22 70%);color:#fff;font-family:system-ui,Arial,sans-serif;display:flex;justify-content:center;align-items:center}
-.wrap{width:min(900px,100%);text-align:center}
-.poster{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 22px 70px #0009}
-.meme{margin:18px auto 4px;padding:15px 18px;max-width:720px;border:1px solid #9f67df66;border-radius:16px;background:#28183bcc;color:#f4eaff;font-size:clamp(15px,3.6vw,20px);font-weight:800;line-height:1.4}
-button{border:0;border-radius:16px;padding:16px 26px;background:linear-gradient(135deg,#b16cff,#6334c7);color:white;font-weight:900;font-size:17px;cursor:pointer;margin:18px 0 8px;box-shadow:0 9px 28px #8b4eff55}
-button:active{transform:scale(.98)}
-audio{display:none}
-.hint{font-size:13px;color:#c9bbdc;margin-top:5px}
-</style></head>
-<body><main class="wrap">
-<img class="poster" src="./yash-poster-site.webp" alt="Yash celebrating with an AI robot: Yash, it's done bro!">
-<div class="meme">WHEN YASH SAYS “2 MINUTES” AND THE AI FINISHES THE WHOLE THING 😂🔥</div>
-<button id="play" type="button">▶ Play full AI reply</button>
-<audio id="reply" preload="auto"><source src="https://raw.githubusercontent.com/ashishnaikbackup/Justfun/1a1225743b43f066e568e48665e3408009cba1b6/voice.mp3?cache=full-original-20261226" type="audio/mpeg">Audio not supported.</audio>
-<div class="hint">“It's done bro, it's done Yash..” 😎</div>
-</main><script>
-const a=document.getElementById('reply'),b=document.getElementById('play');a.playbackRate=1;
-b.addEventListener('click',async()=>{try{if(a.paused){a.currentTime=0;await a.play();b.textContent='⏸ Pause reply'}else{a.pause();b.textContent='▶ Play full AI reply'}}catch(e){b.textContent='Tap to try playing again'}});
-a.addEventListener('ended',()=>b.textContent='▶ Play full AI reply');
-</script></body></html>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#101014;--panel:#19191f;--muted:#a4a1b2;--line:#ffffff18;--lime:#d8ff72;--pink:#ff8cba;--blue:#9b9cff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f7f5ff;font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 8%,#a1ff6d12,transparent 34%),radial-gradient(ellipse at 92% 24%,#a38bff18,transparent 32%),radial-gradient(ellipse at 48% 100%,#ff83b010,transparent 38%);z-index:-1}
+.wrap{width:min(1040px,calc(100% - 40px));margin:auto}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;letter-spacing:-.5px}.logo-mark{width:30px;height:30px;border-radius:10px;background:var(--lime);color:#141414;display:grid;place-items:center;font-size:18px}
+.nav-tag{font:11px 'DM Mono';color:var(--muted);letter-spacing:1.5px}
+.hero{padding:76px 0 38px;text-align:center}.eyebrow{font:11px 'DM Mono';letter-spacing:2px;color:var(--lime);text-transform:uppercase;display:inline-flex;gap:9px;align-items:center}.eyebrow:before,.eyebrow:after{content:"";width:20px;height:1px;background:var(--lime)}
+h1{font:600 clamp(42px,8vw,82px)/.98 'Space Grotesk';letter-spacing:-5px;margin:23px 0 18px}h1 span{color:var(--lime)}.intro{color:var(--muted);font-size:16px;line-height:1.7;max-width:490px;margin:0 auto}
+.machine{max-width:760px;margin:42px auto 0;border:1px solid #ffffff20;background:linear-gradient(145deg,#202027,#17171d);border-radius:25px;padding:clamp(20px,4vw,38px);box-shadow:0 28px 90px #0007;position:relative;overflow:hidden}
+.machine:before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:#d8ff7210;filter:blur(50px);top:-140px;right:-70px;pointer-events:none}
+.machine-top{display:flex;justify-content:space-between;align-items:center;position:relative}.machine-label{font:11px 'DM Mono';letter-spacing:1.5px;color:var(--muted)}.live{font:10px 'DM Mono';color:var(--lime);display:flex;align-items:center;gap:7px}.live i{width:6px;height:6px;background:var(--lime);border-radius:50%;box-shadow:0 0 12px var(--lime)}
+.output{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 12px;position:relative}.sparkle{font-size:32px;margin-bottom:16px;filter:drop-shadow(0 0 14px #d8ff7270)}.result{font:600 clamp(25px,4.8vw,42px)/1.16 'Space Grotesk';letter-spacing:-1.5px;max-width:590px}.subresult{color:var(--muted);margin-top:13px;font-size:14px;line-height:1.6;max-width:470px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:12px;padding:14px 19px;background:#ffffff08;color:#f7f5ff;font:600 14px 'DM Sans';cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#ffffff55;background:#ffffff12}.btn.primary{background:var(--lime);color:#151515;border-color:var(--lime);font-weight:800;min-width:190px}.btn.primary:hover{box-shadow:0 8px 30px #d8ff7240;background:#e4ff9a}
+.meta{display:flex;justify-content:center;gap:20px;margin-top:23px;color:#797687;font:10px 'DM Mono';letter-spacing:1px}
+.bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:48px 0 70px}.tile{border:1px solid var(--line);background:#ffffff06;border-radius:17px;padding:21px}.tile-icon{font-size:22px}.tile h3{font:600 16px 'Space Grotesk';margin:13px 0 6px}.tile p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;display:flex;justify-content:space-between;color:#777484;font:10px 'DM Mono';letter-spacing:1px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--lime);color:#151515;padding:11px 17px;border-radius:10px;font-size:13px;font-weight:700;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+.pop{animation:pop .35s ease}@keyframes pop{0%{transform:scale(.96);opacity:.2}100%{transform:scale(1);opacity:1}}
+@media(max-width:640px){.wrap{width:min(100% - 28px,540px)}nav{height:65px}.nav-tag{font-size:9px}.hero{padding:58px 0 25px}h1{letter-spacing:-3px}.intro{font-size:14px}.machine{margin-top:30px;border-radius:20px}.output{min-height:220px}.bottom{grid-template-columns:1fr;margin:30px 0 48px}.tile{display:flex;gap:15px;align-items:flex-start}.tile h3{margin:0 0 5px}footer{font-size:9px;gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo"><span class="logo-mark">✳</span> little joy club</div><div class="nav-tag">A SMALL INTERNET HAPPY PLACE ↗</div></nav>
+<header class="hero"><div class="eyebrow">YOUR DAILY DOSE OF GOOD</div><h1>Need a little<br><span>plot twist?</span></h1><p class="intro">The internet is loud. This corner isn't. Press the button and let a tiny bit of good find its way to you.</p></header>
+<main class="machine">
+<div class="machine-top"><span class="machine-label">THE JOY GENERATOR / 001</span><span class="live"><i></i> READY WHEN YOU ARE</span></div>
+<section class="output" aria-live="polite"><div class="sparkle" id="icon">✳</div><div class="result" id="result">You are someone's favourite notification.</div><div class="subresult" id="detail">And honestly? That's a pretty good thing to be.</div></section>
+<div class="actions"><button class="btn primary" id="generate">✨ Give me a little joy</button><button class="btn" id="copy">↗ Copy this</button></div>
+<div class="meta"><span>NO SIGN-UP</span><span>100% FREE</span><span>JUST GOOD VIBES</span></div>
+</main>
+<section class="bottom">
+<article class="tile"><div class="tile-icon">🌱</div><div><h3>Small things count</h3><p>You don't need a big breakthrough. Sometimes a good cup of chai is the plot.</p></div></article>
+<article class="tile"><div class="tile-icon">🪩</div><div><h3>Be your own hype</h3><p>Give yourself the credit. You're doing more right than your brain admits.</p></div></article>
+<article class="tile"><div class="tile-icon">🌤️</div><div><h3>Come back anytime</h3><p>Bad day, boring day, Tuesday. There's always room for a tiny reset.</p></div></article>
+</section>
+<footer><span>MADE WITH A LITTLE INTERNET MAGIC ✳</span><span>TAKE IT EASY. YOU'RE DOING FINE.</span></footer>
+</div><div class="toast" id="toast">Copied. Go spread the good stuff ✨</div>
+<script>
+const joys=[
+["You are someone's favourite notification.","And honestly? That's a pretty good thing to be.","✳"],
+["Plot twist: you're actually doing better than you think.","Give yourself the same patience you give everyone else.","🌱"],
+["Your future self is quietly cheering for you.","Keep going. The little steps are adding up.","🚀"],
+["Somewhere, someone is smiling because of you.","You probably didn't even notice. That's the best part.","💛"],
+["You don't have to have it all figured out today.","Just pick one small thing and make it a little better.","☀️"],
+["Your vibe is rarer than you think.","Please do not become a limited edition that disappears.","🪩"],
+["A reminder: rest is not a reward. It's part of the plan.","Even phones need charging. Be less dramatic than a phone.","🔋"],
+["One day this will be a story you laugh about.","Until then, hydrate and act mysterious.","😎"],
+["You have survived 100% of your weirdest days.","That's an undefeated record. Keep the streak alive.","🏆"],
+["Send this to the friend who deserves a random win.","No context. Just good energy.","💌"],
+["Today is a perfectly valid day to start again.","No grand announcement required. Just begin.","🌈"],
+["You are not behind. You're on your own timeline.","The race is imaginary. Go enjoy your snack.","🍪"]
+];
+let current=0;
+const result=document.getElementById('result'),detail=document.getElementById('detail'),icon=document.getElementById('icon');
+function generate(){let n;do{n=Math.floor(Math.random()*joys.length)}while(n===current);current=n;const j=joys[n];[result.textContent,detail.textContent,icon.textContent]=j;document.querySelector('.output').classList.remove('pop');void document.querySelector('.output').offsetWidth;document.querySelector('.output').classList.add('pop')}
+document.getElementById('generate').addEventListener('click',generate);
+document.getElementById('copy').addEventListener('click',async()=>{const text=result.textContent+"\n"+detail.textContent;try{await navigator.clipboard.writeText(text);const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}catch(e){document.getElementById('copy').textContent='Select and copy the text above'}});
+</script>
+</body></html>
