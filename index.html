@@ -90,13 +90,45 @@ nav{animation:fadeDown .8s ease both}
 .wall-note{background:#f5eee9;border-radius:13px;padding:12px;font:italic 15px/1.45 'DM Serif Display';color:#6e7168;overflow-wrap:anywhere}
 .wall-note:nth-child(3n+2){background:#eef1e9}.wall-note:nth-child(3n){background:#f0edf6}
 @media(max-width:720px){.playroom-grid{grid-template-columns:1fr}.wall-notes{grid-template-columns:1fr 1fr}}
+
+/* Joy Radio mood-station styling */
+.music{background:linear-gradient(135deg,#e8eee4 0%,#f2edf2 58%,#f6eae4 100%);min-height:0}
+.music:after{opacity:.42;pointer-events:none}
+.track-meta{min-width:0}.trackname{font-size:24px}
+.mood-label{font-size:11px;color:#6c7668;margin:8px 0}
+.radio-moods{display:flex;gap:7px;flex-wrap:wrap;position:relative;z-index:2}
+.radio-mood{border:1px solid #dce3d8;background:#ffffffb8;color:#566451;border-radius:99px;padding:8px 11px;font:500 11px 'DM Sans';cursor:pointer;transition:.2s}
+.radio-mood:hover,.radio-mood.active{background:#71866f;color:white;border-color:#71866f;transform:translateY(-1px)}
+.radio-controls{display:flex;align-items:center;gap:12px;margin:17px 0 10px;position:relative;z-index:2}
+.radio-skip,.radio-shuffle{border:0;background:#ffffffb8;color:#596b55;width:35px;height:35px;border-radius:50%;cursor:pointer;font-size:14px;transition:.2s}
+.radio-skip:hover,.radio-shuffle:hover,.radio-shuffle.active{background:#dce7d8;transform:scale(1.06)}
+.radio-controls .play{width:48px;height:48px;font-size:18px}
+.track-progress{display:flex;align-items:center;gap:9px;font-size:10px;color:#6d7769;position:relative;z-index:2}
+.track-progress input,.radio-volume input{flex:1;min-width:0;accent-color:#71866f;cursor:pointer}
+.radio-status{font-size:11px;color:#657360;margin-top:9px;min-height:17px;position:relative;z-index:2}
+.radio-volume{display:flex;align-items:center;gap:9px;margin-top:7px;font-size:12px;max-width:190px;position:relative;z-index:2}
+.radio-volume input{width:110px}
+.musicnote{position:relative;z-index:2;line-height:1.55}
+@media(max-width:720px){.radio-moods{gap:6px}.radio-mood{padding:9px 10px}.radio-controls{margin-top:14px}}
 </style></head>
 <body><div class="wrap">
 <nav><div class="brand">little <span>joy</span> club ✿</div><div class="navright">a soft place to land · take it easy</div></nav>
 <header class="hero"><div><div class="eyebrow">A LITTLE PAUSE FOR YOU</div><h1>Good things grow<br>in <em>gentle places.</em></h1><p class="lead">A cosy corner for soft sounds, kind conversations, little reminders and good vibes. Stay a while. You deserve a breather.</p></div><div class="hero-art"><div class="sun"></div><div class="hill"></div><div class="hill two"></div><div class="hero-note">“Slow down.<br>You're right where<br>you need to be.”</div></div></header>
 <div class="sectiontop"><h2>Your little corner</h2><p>Pick what your heart needs today ♡</p></div>
 <main class="grid">
-<section class="panel music"><div class="panelhead"><h3>Joy Radio</h3><span class="tag">SOFT PIANO · 3:11</span></div><div class="track"><div class="cover">🌿</div><div><div class="trackname">A softer kind of day</div><div class="tracksub" id="musicStatus">Soft piano & warm ambient layers</div></div></div><div class="controls"><button class="play" id="musicToggle" aria-label="Play soft ambience">▶</button><span class="vol" id="musicLabel">Tap to play a gentle soundscape</span></div><div class="musicnote">Soft instrumental music · tap play when you’re ready. A real soft piano-and-ambient track, streamed from its source.</div><audio id="joyAudio" preload="none" loop playsinline><source src="https://orangefreesounds.com/wp-content/uploads/2024/05/Free-relaxing-instrumental-music.mp3" type="audio/mpeg"></audio><div class="musicnote">“Piano Dreamscape” by Alexander Blu · <a href="https://orangefreesounds.com/free-relaxing-instrumental-music/" target="_blank" rel="noopener">source & licence</a> · CC BY 4.0</div></section>
+<section class="panel music" id="joyRadio">
+ <div class="panelhead"><h3>Joy Radio</h3><span class="tag">YOUR LITTLE SOUNDTRACK</span></div>
+ <div class="track"><div class="cover" id="albumArt">🌿</div><div class="track-meta"><div class="trackname" id="trackName">Piano Dreamscape</div><div class="tracksub" id="trackArtist">Alexander Blu · dreamy ambient piano</div></div></div>
+ <div class="mood-label">What kind of feeling do you need?</div>
+ <div class="radio-moods"><button class="radio-mood active" data-radio-mood="calm">🌿 Calm</button><button class="radio-mood" data-radio-mood="happy">☀️ Happy</button><button class="radio-mood" data-radio-mood="focus">📖 Focus</button><button class="radio-mood" data-radio-mood="sleep">🌙 Sleepy</button></div>
+ <div class="radio-controls"><button class="radio-skip" id="prevTrack" aria-label="Previous track">⏮</button><button class="play" id="musicToggle" aria-label="Play music">▶</button><button class="radio-skip" id="nextTrack" aria-label="Next track">⏭</button><button class="radio-shuffle" id="shuffleTrack" aria-label="Toggle shuffle">⤨</button></div>
+ <div class="track-progress"><span id="currentTime">0:00</span><input id="seekTrack" type="range" min="0" max="100" value="0" aria-label="Seek through track"><span id="totalTime">--:--</span></div>
+ <div class="radio-status" id="musicLabel" role="status" aria-live="polite">Choose a mood, then press play.</div>
+ <div class="radio-volume"><span>🔈</span><input id="volumeTrack" type="range" min="0" max="100" value="48" aria-label="Music volume"><span>🔊</span></div>
+ <audio id="joyAudio" preload="none" playsinline></audio>
+ <div class="musicnote" id="trackCredit">Music: Piano Dreamscape · <a href="https://orangefreesounds.com/free-relaxing-instrumental-music/" target="_blank" rel="noopener">source & licence</a> · CC BY 4.0</div>
+ <div class="musicnote">Tracks rotate automatically. Streaming needs an internet connection; tap play to start.</div>
+</section>
 <section class="panel"><div class="panelhead"><h3>How's your heart?</h3><span class="tag">MOOD CHECK-IN</span></div><div class="moods"><button class="mood" data-mood="sunny">☀️ Happy</button><button class="mood" data-mood="soft">🌷 Soft</button><button class="mood" data-mood="tired">☁️ Tired</button><button class="mood" data-mood="blue">🌧️ Low</button><button class="mood" data-mood="chaos">🌀 All over</button></div><div class="moodreply" id="moodReply">Whatever you're feeling, there's room for it here. Pick a mood, no explanations needed.</div></section>
 <section class="panel"><div class="panelhead"><h3>A little chat</h3><span class="tag">JUST BETWEEN US</span></div><div class="chatbox" id="chatbox" aria-live="polite"><div class="bubble bot">Hey, you. ☁️ Welcome in. Want to tell me how your day is going?</div></div><form class="chatform" id="chatForm"><input id="chatInput" maxlength="240" placeholder="Say whatever's on your mind…" autocomplete="off" aria-label="Your message"><button class="send" type="submit">Send</button></form><div class="musicnote">A tiny friendly chat with simple built-in replies. Your messages stay in this browser.</div></section>
 <section class="panel"><div class="panelhead"><h3>Little reminders</h3><span class="tag">SAVE THIS FEELING</span></div><div class="moodreply" id="reminder">You don't have to bloom every day. Rest is part of growing. 🌱</div><button class="mood" id="newReminder" style="margin-top:12px">Another little reminder ↗</button></section>
@@ -132,15 +164,49 @@ nav{animation:fadeDown .8s ease both}
 </div>
 <script>
 const moodWords={sunny:"Keep that little sunshine. You deserve every bit of happiness coming your way. And hey, share a little of it. ☀️",soft:"It's okay to be tender. You don't have to toughen up every part of yourself. Soft is lovely. 🌷",tired:"You have permission to pause. The world can wait a moment. Rest isn't falling behind. ☁️",blue:"I'm glad you stopped by. You don't need to pretend you're okay here. Take one breath, then another. One small step is enough. 💙",chaos:"One thing at a time, lovely human. You don't have to untangle the whole day in one go. Start with a sip of water. 🌀"};
-document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mood]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('moodReply').textContent=moodWords[b.dataset.mood]}));
+document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mood]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('moodReply').textContent=moodWords[b.dataset.mood]}));\ndocument.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>setRadioMood(({sunny:'happy',soft:'calm',tired:'sleep',blue:'calm',chaos:'focus'})[b.dataset.mood])));\n
 const replies=[["I'm glad you told me. What's one little thing that would make the next hour easier?","That sounds like a lot to carry. Be kind to yourself while you figure it out. 🌿","Tiny wins count too. What went even a little bit right today?","Sending a pocket-sized hug. No pressure to have the perfect words. 🤍","Maybe take a breath and tell me just one thing on your mind."],["hi","Heyyy! Glad you're here. What's the vibe today? ☀️"],["sad","I'm sorry it's a heavy day. You don't have to fix the feeling right now. I'm here for a little chat. 🤍"],["happy","Ahh, I love that for you! Hold onto this moment. What made you smile? ✨"],["tired","Rest mode activated. You deserve a pause, not another task. ☁️"]];
 const box=document.getElementById('chatbox');function addBubble(t,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight}
-document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput'),v=input.value.trim();if(!v)return;addBubble(v,'you');input.value='';const lower=v.toLowerCase();let pool=replies[0][0];for(const row of replies.slice(1))if(lower.includes(row[0])){pool=row[1];break}if(Array.isArray(pool))pool=pool[Math.floor(Math.random()*pool.length)];setTimeout(()=>addBubble(pool,'bot'),450)});
-const reminders=["You don't have to bloom every day. Rest is part of growing. 🌱","You are allowed to begin again, as many times as you need. 🌷","Somewhere in an ordinary day, something lovely is waiting. ☀️","You matter on your productive days and on your slow ones. 🤍","A gentle reminder: you are not behind in your own life. 🌿","Let today be simple. That can be enough. ☁️"];let last=-1;document.getElementById('newReminder').addEventListener('click',()=>{let n;do{n=Math.floor(Math.random()*reminders.length)}while(n===last);last=n;document.getElementById('reminder').textContent=reminders[n]});
-// A real, softly instrumental track. Playback starts only after the visitor taps play.
-const joyAudio=document.getElementById('joyAudio');
-joyAudio.volume=0.55;
-const musicButton=document.getElementById('musicToggle');
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getEleme// Joy Radio: mood stations, manual controls, shuffle and automatic rotation.
+const joyAudio=document.getElementById('joyAudio'),musicButton=document.getElementById('musicToggle'),musicLabel=document.getElementById('musicLabel');
+const tracks={
+ calm:[
+ {name:'Piano Dreamscape',artist:'Alexander Blu · dreamy ambient piano',url:'https://orangefreesounds.com/wp-content/uploads/2024/05/Free-relaxing-instrumental-music.mp3',credit:'<a href="https://orangefreesounds.com/free-relaxing-instrumental-music/" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'🌿'},
+ {name:'Placid Ambient',artist:'MusicLFiles · peaceful piano & synth',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Placid_Ambient_by_MusicLFiles.ogg',credit:'<a href="https://commons.wikimedia.org/wiki/File:Placid_Ambient_by_MusicLFiles.ogg" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'🍃'},
+ {name:'Solace',artist:'Scott Buckley · contemplative piano',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Scott_Buckley_-_Solace.oga',credit:'<a href="https://commons.wikimedia.org/wiki/File:Scott_Buckley_-_Solace.oga" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'🕊️'}],
+ happy:[
+ {name:'Wholesome',artist:'Kevin MacLeod · warm, gentle cinematic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Wholesome_by_Kevin_MacLeod.ogg',credit:'<a href="https://commons.wikimedia.org/wiki/File:Wholesome_by_Kevin_MacLeod.ogg" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'☀️'},
+ {name:'Piano and Beat',artist:'Wiki Learning · light piano',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Piano_and_beat.ogg',credit:'<a href="https://commons.wikimedia.org/wiki/File:Piano_and_beat.ogg" target="_blank" rel="noopener">Source & permission</a>',emoji:'🌼'}],
+ focus:[
+ {name:'Ambiment',artist:'Kevin MacLeod · soft piano & synth texture',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Ambiment_(ISRC_USUAN1100630).mp3',credit:'<a href="https://commons.wikimedia.org/wiki/File:Ambiment_(ISRC_USUAN1100630).mp3" target="_blank" rel="noopener">Source · CC BY 3.0</a>',emoji:'📖'},
+ {name:'Piano Dreamscape',artist:'Alexander Blu · slow ambient piano',url:'https://orangefreesounds.com/wp-content/uploads/2024/05/Free-relaxing-instrumental-music.mp3',credit:'<a href="https://orangefreesounds.com/free-relaxing-instrumental-music/" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'🪴'}],
+ sleep:[
+ {name:'Sleep',artist:'Scott Buckley · dreamy ambient piano',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Scott_Buckley_-_Sleep.oga',credit:'<a href="https://commons.wikimedia.org/wiki/File:Scott_Buckley_-_Sleep.oga" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'🌙'},
+ {name:'Sleep · Piano-only mix',artist:'Scott Buckley · floating piano',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Scott_Buckley_-_Sleep_(piano-only_mix).oga',credit:'<a href="https://commons.wikimedia.org/wiki/File:Scott_Buckley_-_Sleep_(piano-only_mix).oga" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'💤'}]};
+let radioMood='calm',radioIndex=0,shuffleRadio=false,seeking=false;
+const currentTimeEl=document.getElementById('currentTime'),totalTimeEl=document.getElementById('totalTime'),seek=document.getElementById('seekTrack');
+function currentTrack(){return tracks[radioMood][radioIndex]}
+function timeText(v){return Number.isFinite(v)?Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0'):'--:--'}
+function loadTrack(autoplay=false){const t=currentTrack();joyAudio.pause();joyAudio.src=t.url;joyAudio.load();document.getElementById('trackName').textContent=t.name;document.getElementById('trackArtist').textContent=t.artist;document.getElementById('albumArt').textContent=t.emoji;document.getElementById('trackCredit').innerHTML='Music: '+t.name+' · '+t.credit;seek.value=0;currentTimeEl.textContent='0:00';totalTimeEl.textContent='--:--';musicButton.textContent='▶';document.querySelector('.music').classList.remove('playing');musicLabel.textContent='Ready when you are · tap play';if(autoplay)playTrack()}
+function setRadioMood(mood){if(!tracks[mood])return;const playing=!joyAudio.paused;radioMood=mood;radioIndex=0;document.querySelectorAll('[data-radio-mood]').forEach(b=>b.classList.toggle('active',b.dataset.radioMood===mood));loadTrack(playing)}
+async function playTrack(){try{await joyAudio.play()}catch(e){musicLabel.textContent='This track did not load. Try Next or check your internet connection.'}}
+function nextTrack(auto=false){const list=tracks[radioMood];if(shuffleRadio&&list.length>1){let n;do{n=Math.floor(Math.random()*list.length)}while(n===radioIndex);radioIndex=n}else radioIndex=(radioIndex+1)%list.length;loadTrack(auto)}
+function prevTrack(){if(joyAudio.currentTime>4){joyAudio.currentTime=0;return}const list=tracks[radioMood];radioIndex=(radioIndex-1+list.length)%list.length;loadTrack(!joyAudio.paused)}
+document.querySelectorAll('[data-radio-mood]').forEach(b=>b.addEventListener('click',()=>setRadioMood(b.dataset.radioMood)));
+musicButton.addEventListener('click',()=>joyAudio.paused?playTrack():joyAudio.pause());
+document.getElementById('nextTrack').addEventListener('click',()=>nextTrack(!joyAudio.paused));
+document.getElementById('prevTrack').addEventListener('click',prevTrack);
+document.getElementById('shuffleTrack').addEventListener('click',e=>{shuffleRadio=!shuffleRadio;e.currentTarget.classList.toggle('active',shuffleRadio);musicLabel.textContent=shuffleRadio?'Shuffle is on · surprise me':'Shuffle is off · playing in order'});
+document.getElementById('volumeTrack').addEventListener('input',e=>joyAudio.volume=Number(e.target.value)/100);joyAudio.volume=.48;
+joyAudio.addEventListener('playing',()=>{document.querySelector('.music').classList.add('playing');musicButton.textContent='Ⅱ';musicButton.setAttribute('aria-label','Pause music');musicLabel.textContent='Now playing · '+currentTrack().name});
+joyAudio.addEventListener('pause',()=>{document.querySelector('.music').classList.remove('playing');musicButton.textContent='▶';musicButton.setAttribute('aria-label','Play music')});
+joyAudio.addEventListener('ended',()=>nextTrack(true));
+joyAudio.addEventListener('error',()=>{musicLabel.textContent='Could not load this track. Try Next, or check your internet connection.'});
+joyAudio.addEventListener('loadedmetadata',()=>totalTimeEl.textContent=timeText(joyAudio.duration));
+joyAudio.addEventListener('timeupdate',()=>{if(!seeking&&Number.isFinite(joyAudio.duration)&&joyAudio.duration){seek.value=joyAudio.currentTime/joyAudio.duration*100;currentTimeEl.textContent=timeText(joyAudio.currentTime);totalTimeEl.textContent=timeText(joyAudio.duration)}});
+seek.addEventListener('input',()=>{seeking=true;if(Number.isFinite(joyAudio.duration))joyAudio.currentTime=Number(seek.value)/100*joyAudio.duration});
+seek.addEventListener('change',()=>seeking=false);
+'musicToggle');
 const musicLabel=document.getElementById('musicLabel');
 joyAudio.addEventListener('playing',()=>{document.querySelector('.music').classList.add('playing');musicButton.textContent='Ⅱ';musicButton.setAttribute('aria-label','Pause soft music');musicLabel.textContent='Now playing · Piano Dreamscape — Alexander Blu';});
 joyAudio.addEventListener('pause',()=>{document.querySelector('.music').classList.remove('playing');musicButton.textContent='▶';musicButton.setAttribute('aria-label','Play soft music');musicLabel.textContent='Paused · your quiet moment is waiting';});
