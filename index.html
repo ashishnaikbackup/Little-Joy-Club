@@ -27,7 +27,7 @@ button:active{transform:scale(.97)}
 </main>
 <script>
 const a=document.getElementById('reply'),b=document.getElementById('play');
-a.playbackRate=1.55;
+a.playbackRate=1.0;
 b.addEventListener('click',async()=>{
  try{
   if(a.paused){a.currentTime=0;await a.play();b.textContent='⏸ Pause reply'}
