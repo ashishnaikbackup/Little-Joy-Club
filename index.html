@@ -72,6 +72,24 @@ nav{animation:fadeDown .8s ease both}
 @keyframes chatPop{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 :focus-visible{outline:2px solid #82977b;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.playroom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini-game{background:linear-gradient(145deg,#fbf8f1,#f3f0f5);border:1px solid #ebe6de;border-radius:18px;padding:17px;min-width:0}
+.game-emoji{font-size:24px}.mini-game h4{font:21px 'DM Serif Display';margin:9px 0 5px}.mini-game p,.wall-intro{font-size:12px;line-height:1.65;color:var(--muted)}
+.game-result{font-size:11px;color:#687464;line-height:1.5;margin-top:10px;min-height:18px}
+.bubble-game{height:90px;display:flex;align-items:center;justify-content:space-around;overflow:hidden}
+.float-bubble{border:1px solid #b9cbb8;background:radial-gradient(circle at 35% 30%,#fff,#dce9e2 65%,#c9d8d1);color:#91a99c;border-radius:50%;width:33px;height:33px;cursor:pointer;box-shadow:inset -4px -5px 9px #9eb8aa55,0 4px 10px #aab7ad33;animation:bubbleBob 2.8s ease-in-out infinite}
+.float-bubble:nth-child(2){animation-delay:-.7s;width:25px;height:25px}.float-bubble:nth-child(3){animation-delay:-1.3s;width:40px;height:40px}.float-bubble:nth-child(4){animation-delay:-.3s}.float-bubble:nth-child(5){animation-delay:-1.8s;width:29px;height:29px}
+@keyframes bubbleBob{0%,100%{transform:translateY(5px)}50%{transform:translateY(-9px)}}
+.float-bubble.popped{opacity:.15;transform:scale(.1);pointer-events:none}
+.breath-wrap{height:90px;display:grid;place-items:center}
+.breath-orb{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#d8e6d4);color:#64785f;font:italic 12px 'DM Serif Display';box-shadow:0 5px 25px #9aaf923b}
+.breath-orb.breathing{animation:breatheCycle 8s ease-in-out infinite}
+@keyframes breatheCycle{0%,100%{transform:scale(.78);opacity:.78}50%{transform:scale(1.25);opacity:1}}
+.wall-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.wall-note{background:#f5eee9;border-radius:13px;padding:12px;font:italic 15px/1.45 'DM Serif Display';color:#6e7168;overflow-wrap:anywhere}
+.wall-note:nth-child(3n+2){background:#eef1e9}.wall-note:nth-child(3n){background:#f0edf6}
+@media(max-width:720px){.playroom-grid{grid-template-columns:1fr}.wall-notes{grid-template-columns:1fr 1fr}}
 </style></head>
 <body><div class="wrap">
 <nav><div class="brand">little <span>joy</span> club ✿</div><div class="navright">a soft place to land · take it easy</div></nav>
@@ -83,6 +101,31 @@ nav{animation:fadeDown .8s ease both}
 <section class="panel"><div class="panelhead"><h3>A little chat</h3><span class="tag">JUST BETWEEN US</span></div><div class="chatbox" id="chatbox" aria-live="polite"><div class="bubble bot">Hey, you. ☁️ Welcome in. Want to tell me how your day is going?</div></div><form class="chatform" id="chatForm"><input id="chatInput" maxlength="240" placeholder="Say whatever's on your mind…" autocomplete="off" aria-label="Your message"><button class="send" type="submit">Send</button></form><div class="musicnote">A tiny friendly chat with simple built-in replies. Your messages stay in this browser.</div></section>
 <section class="panel"><div class="panelhead"><h3>Little reminders</h3><span class="tag">SAVE THIS FEELING</span></div><div class="moodreply" id="reminder">You don't have to bloom every day. Rest is part of growing. 🌱</div><button class="mood" id="newReminder" style="margin-top:12px">Another little reminder ↗</button></section>
 </main>
+
+<section class="panel extras-panel" style="margin-top:18px">
+ <div class="panelhead"><h3>Little playroom</h3><span class="tag">NO SCORES · JUST FUN</span></div>
+ <div class="playroom-grid">
+  <article class="mini-game">
+   <div class="game-emoji">🌼</div><h4>Petal picker</h4><p>Pick a petal and let a tiny kind thought find you.</p>
+   <button class="mood" id="petalBtn" type="button">Pick a petal ✿</button><div class="game-result" id="petalResult">A little surprise is waiting.</div>
+  </article>
+  <article class="mini-game">
+   <div class="game-emoji">🫧</div><h4>Bubble pop</h4><p>Tap bubbles as they float by. Take a tiny brain break.</p>
+   <div class="bubble-game" id="bubbleGame" aria-label="Bubble popping game"><button type="button" class="float-bubble">○</button><button type="button" class="float-bubble">○</button><button type="button" class="float-bubble">○</button><button type="button" class="float-bubble">○</button><button type="button" class="float-bubble">○</button></div>
+   <div class="game-result" id="bubbleScore">Popped: 0</div>
+  </article>
+  <article class="mini-game">
+   <div class="game-emoji">🌙</div><h4>Slow breathing</h4><p>Follow the little circle. Inhale, exhale, and let your shoulders drop.</p>
+   <div class="breath-wrap"><div class="breath-orb" id="breathOrb">breathe</div></div><button type="button" class="mood" id="breathBtn">Start a calm minute</button><div class="game-result" id="breathText">No rush. Just one breath.</div>
+  </article>
+ </div>
+</section>
+<section class="panel note-wall" style="margin-top:18px">
+ <div class="panelhead"><h3>Little notes between us</h3><span class="tag">A TINY NOTE WALL</span></div>
+ <p class="wall-intro">Leave a kind thought, a song mood, or a little hello. It stays on this device.</p>
+ <form class="chatform" id="wallForm"><input id="wallInput" maxlength="120" placeholder="Leave a little note…" aria-label="Write a note"><button class="send" type="submit">Pin it</button></form>
+ <div class="wall-notes" id="wallNotes"><div class="wall-note">🌷 You made it here. That's a lovely start.</div></div>
+</section>
 <div class="sectiontop"><h2>More good things</h2><p>Little moments. Big feelings.</p></div>
 <section class="notegrid"><article class="note"><span class="emoji">💌</span><h3>Send some love</h3><p>Think of someone who could use a kind message today. Be the reason they smile.</p></article><article class="note"><span class="emoji">🧸</span><h3>Take a soft break</h3><p>Unclench your jaw. Drop your shoulders. Drink a little water. You're doing okay.</p></article><article class="note"><span class="emoji">🌙</span><h3>Stay a little longer</h3><p>No rush to figure everything out. Some things become clear when you give them time.</p></article></section>
 <footer><span>made with warmth & a little daydreaming ♡</span><span>little joy club · come as you are</span></footer>
@@ -103,4 +146,10 @@ joyAudio.addEventListener('playing',()=>{document.querySelector('.music').classL
 joyAudio.addEventListener('pause',()=>{document.querySelector('.music').classList.remove('playing');musicButton.textContent='▶';musicButton.setAttribute('aria-label','Play soft music');musicLabel.textContent='Paused · your quiet moment is waiting';});
 joyAudio.addEventListener('error',()=>{musicLabel.textContent='Could not load the track. Check your internet connection and try again.';});
 musicButton.addEventListener('click',async()=>{if(joyAudio.paused){try{await joyAudio.play();}catch(error){musicLabel.textContent='Tap play again, or check your internet connection.';}}else{joyAudio.pause();}});
+
+const petalThoughts=["You are allowed to take the scenic route. 🌿","A soft heart is a strength, not a weakness. 🌷","Something lovely can still happen today. ☀️","You don't need to earn your rest. ☁️","Keep a little room for wonder. ✨","You are doing better than your inner critic says. 🤍"];
+document.getElementById('petalBtn').addEventListener('click',()=>{const n=petalThoughts[Math.floor(Math.random()*petalThoughts.length)];document.getElementById('petalResult').textContent=n;});
+let popped=0;document.querySelectorAll('.float-bubble').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('popped'))return;b.classList.add('popped');popped++;document.getElementById('bubbleScore').textContent='Popped: '+popped+' · lovely work';if(popped===5){setTimeout(()=>{document.querySelectorAll('.float-bubble').forEach(x=>x.classList.remove('popped'));popped=0;document.getElementById('bubbleScore').textContent='Fresh bubbles! Popped: 0';},900);}}));
+let breathTimer=null,breathEnd=0;document.getElementById('breathBtn').addEventListener('click',()=>{const orb=document.getElementById('breathOrb'),txt=document.getElementById('breathText'),btn=document.getElementById('breathBtn');if(breathTimer){clearInterval(breathTimer);breathTimer=null;orb.classList.remove('breathing');txt.textContent='Paused. You can return whenever you like.';btn.textContent='Start a calm minute';return;}orb.classList.add('breathing');btn.textContent='Pause breathing';breathEnd=Date.now()+60000;const tick=()=>{const left=Math.max(0,Math.ceil((breathEnd-Date.now())/1000));const phase=8-(left%8);txt.textContent=left?((phase<4)?'Breathe in gently…':'Breathe out slowly…')+' '+left+'s':'Lovely. You made space for yourself. 🤍';if(!left){clearInterval(breathTimer);breathTimer=null;orb.classList.remove('breathing');btn.textContent='Start a calm minute';}};tick();breathTimer=setInterval(tick,1000);});
+const wall=document.getElementById('wallNotes');document.getElementById('wallForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('wallInput'),v=input.value.trim();if(!v)return;const note=document.createElement('div');note.className='wall-note';note.textContent='💌 '+v;wall.prepend(note);input.value='';while(wall.children.length>9)wall.lastElementChild.remove();});
 </script></body></html>
