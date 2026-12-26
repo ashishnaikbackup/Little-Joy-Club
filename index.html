@@ -1,49 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>It's Done, Yash! — ReplyAI</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090914">
+<title>Fustfun AI — Bro, It's Done.</title>
 <style>
-:root{color-scheme:dark;--bg:#080b14;--muted:#9aa7bb;--line:#263247;--green:#55d6a3}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 75% 10%,#25204b 0,transparent 32%),radial-gradient(circle at 10% 90%,#102b35 0,transparent 30%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#f5f7fb;display:grid;place-items:center;padding:24px}
-.shell{width:min(960px,100%);border:1px solid #2a3347;background:rgba(13,18,31,.92);border-radius:24px;overflow:hidden;box-shadow:0 30px 100px #0008}
-.top{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px;font-weight:750}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#9c8cff,#5a4bcb);display:grid;place-items:center;font-size:18px}
-.status{font-size:12px;color:#aab5c7;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-main{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;padding:34px}
-.person{border:1px solid var(--line);background:linear-gradient(160deg,#182238,#101827);border-radius:20px;padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-height:430px}
-.avatar{width:176px;height:176px;border-radius:50%;background:linear-gradient(145deg,#e9b58e,#b87857);position:relative;overflow:hidden;border:5px solid #ffffff18;box-shadow:0 15px 45px #0005;margin-bottom:20px}
-.hair{position:absolute;top:18px;left:30px;width:116px;height:55px;background:#17191d;border-radius:60% 60% 25% 25%;z-index:2}
-.face{position:absolute;top:39px;left:39px;width:98px;height:116px;background:#c98763;border-radius:42% 42% 48% 48%;box-shadow:inset -8px 0 #9d5e49}
-.ear{position:absolute;top:80px;width:17px;height:28px;background:#b97756;border-radius:50%}.ear.l{left:31px}.ear.r{right:31px}
-.brow{position:absolute;top:43px;width:23px;height:5px;background:#29201d;border-radius:8px}.brow.l{left:16px}.brow.r{right:16px}
-.eye{position:absolute;top:56px;width:8px;height:8px;background:#211b1a;border-radius:50%}.eye.l{left:24px}.eye.r{right:24px}
-.nose{position:absolute;top:62px;left:45px;width:9px;height:20px;border-right:2px solid #965c48;border-radius:50%}
-.beard{position:absolute;bottom:0;left:8px;width:82px;height:43px;background:#29211f;border-radius:12px 12px 38px 38px;clip-path:polygon(0 0,100% 0,91% 65%,70% 100%,30% 100%,9% 65%)}
-.moustache{position:absolute;top:83px;left:31px;width:37px;height:12px;background:#29211f;border-radius:50%}
-.shirt{width:124px;height:72px;background:#d2d7d5;border-radius:28px 28px 12px 12px;position:relative;margin-top:-10px;border-top:5px solid #a9b4b3}
-.shirt:before{content:"";position:absolute;left:52px;top:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:27px solid #667c7a}
-.person h2{font-size:19px;margin:12px 0 5px}.person p{font-size:13px;color:var(--muted);line-height:1.5;margin:0;max-width:260px}
-.tag{margin-top:17px;border:1px solid #34445d;color:#c7d2e5;border-radius:99px;padding:7px 12px;font-size:11px}
-.chat{display:flex;flex-direction:column;justify-content:center;padding:8px 0}
-.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;color:#a89dff;font-weight:700;margin-bottom:13px}
-h1{font-size:clamp(27px,4vw,40px);line-height:1.12;letter-spacing:-1.3px;margin:0 0 12px}
-.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 28px}
-.thread{background:#0b1120;border:1px solid var(--line);border-radius:17px;padding:18px;display:flex;flex-direction:column;gap:15px}
-.msg{max-width:90%;padding:13px 15px;border-radius:15px;font-size:14px;line-height:1.55}
-.user{align-self:flex-end;background:#28234b;border:1px solid #4d4389;color:#f0edff;border-bottom-right-radius:5px}
-.ai{align-self:flex-start;background:#172334;border:1px solid #2c4055;border-bottom-left-radius:5px}
-.aihead{font-size:11px;color:#a99fff;margin-bottom:6px;font-weight:700}
-.reply{font-size:19px;font-weight:700;letter-spacing:-.3px}
-.footer{display:flex;justify-content:space-between;align-items:center;margin-top:15px;color:#7f8da4;font-size:11px}
-.spark{color:#b6aaff;font-size:15px}
-@media(max-width:700px){main{grid-template-columns:1fr;padding:20px;gap:18px}.person{min-height:280px;padding:18px}.avatar{width:130px;height:130px;transform:scale(.9);margin-bottom:5px}.face{transform:scale(.76);transform-origin:top left}.hair{transform:scale(.76);transform-origin:top left}.shirt{height:42px;width:105px}.chat{padding:8px 2px 12px}.top{padding:0 17px}}
-</style>
-</head>
-<body><div class="shell">
-<header class="top"><div class="brand"><div class="logo">✦</div>ReplyAI</div><div class="status"><span class="dot"></span> AI assistant online</div></header>
-<main>
-<section class="person"><div class="avatar" aria-label="Illustrated student avatar"><div class="hair"></div><div class="ear l"></div><div class="ear r"></div><div class="face"><div class="brow l"></div><div class="brow r"></div><div class="eye l"></div><div class="eye r"></div><div class="nose"></div><div class="moustache"></div><div class="beard"></div></div></div><div class="shirt"></div><h2>Yash</h2><p>21-year-old engineering student</p><span class="tag">Indian casual • Shirt & jeans • Bearded</span></section>
-<section class="chat"><div class="eyebrow">A little update from your AI</div><h1>Big things are<br>coming, Yash.</h1><p class="sub">A simple message, with a little excitement for what comes next.</p><div class="thread"><div class="msg user">Hey, is it done?</div><div class="msg ai"><div class="aihead">✦ ReplyAI</div><div class="reply">It's done bro, it's done Yash..</div>Due to upcoming high-end AI models, things are about to get even more powerful.</div></div><div class="footer"><span>Generated with a little AI magic</span><span class="spark">✧ ✦ ✧</span></div></section>
-</main></div></body></html>
+:root{--bg:#090914;--panel:#141426;--line:#292943;--ink:#f6f4ff;--muted:#a5a2bd;--violet:#9c83ff;--cyan:#6ee7f5;--pink:#ff80bf}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#34215f 0,transparent 48%),radial-gradient(circle at 90% 80%,#102b3a 0,transparent 28%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:34px 34px}
+.wrap{width:min(1100px,calc(100% - 32px));margin:auto;padding:22px 0 38px;position:relative}
+nav{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 24px}.brand{display:flex;gap:11px;align-items:center;font-weight:850;letter-spacing:-.5px;font-size:19px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#b59cff,#6445d8);display:grid;place-items:center;box-shadow:0 8px 30px #8763ff55}.brandmark svg{width:23px}.live{font-size:12px;color:#b8b5ce;border:1px solid #393653;background:#171629;padding:8px 12px;border-radius:99px}.live i{display:inline-block;width:7px;height:7px;background:#6ef0b3;border-radius:50%;margin-right:7px;box-shadow:0 0 12px #6ef0b3}
+.hero{text-align:center;margin:24px auto 26px}.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #4b3d76;background:#211b3b;color:#d8ccff;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,70px);line-height:.99;letter-spacing:-3.5px;margin:18px 0 12px}.gradient{background:linear-gradient(90deg,#bca8ff,#7de8f2,#ff9bce);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.card{border:1px solid var(--line);background:linear-gradient(145deg,#17172b,#10101e);border-radius:25px;box-shadow:0 24px 80px #0005;overflow:hidden}
+.character-card{min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:22px}
+.character-card:before{content:"";position:absolute;width:290px;height:290px;border-radius:50%;background:#8060ff18;filter:blur(35px);top:65px}
+.scene-label{position:absolute;top:20px;left:22px;color:#85819f;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}
+.float{position:absolute;font-size:24px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 8px 14px #0007)}.f1{top:90px;left:15%}.f2{top:140px;right:13%;animation-delay:-1s}.f3{bottom:112px;left:17%;animation-delay:-2s}.f4{bottom:130px;right:15%;animation-delay:-.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-15px) rotate(8deg)}}
+.avatar-wrap{width:260px;height:300px;display:grid;place-items:center;perspective:900px;position:relative;z-index:1}
+.avatar{width:210px;height:260px;position:relative;transform-style:preserve-3d;transform:rotateY(-12deg) rotateX(4deg);transition:transform .7s cubic-bezier(.2,.8,.2,1);animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 25px 18px #0008)}
+.avatar-wrap:hover .avatar{transform:rotateY(13deg) rotateX(-3deg) scale(1.04)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.hair{position:absolute;z-index:5;top:14px;left:47px;width:119px;height:65px;background:linear-gradient(145deg,#29232b,#090b12);border-radius:65% 60% 22% 20%;transform:rotate(-4deg);box-shadow:inset 10px 5px 0 #51404a}
+.head{position:absolute;top:35px;left:51px;width:111px;height:139px;border-radius:47% 47% 44% 44%;background:linear-gradient(110deg,#e4a77e,#b96f4f 70%,#92543f);box-shadow:inset -10px -3px 0 #9e5a43, inset 8px 5px 0 #f4bd91;z-index:3}
+.ear{position:absolute;top:88px;width:22px;height:37px;background:#c77e5b;border-radius:50%;z-index:2}.ear.l{left:41px}.ear.r{right:38px}
+.fringe{position:absolute;top:24px;left:48px;width:115px;height:48px;background:#19171e;z-index:6;border-radius:60% 45% 40% 20%;clip-path:polygon(0 0,100% 0,94% 70%,75% 50%,66% 95%,48% 56%,35% 90%,25% 53%,8% 75%)}
+.brow{position:absolute;top:52px;width:24px;height:6px;border-radius:9px;background:#39241e}.brow.l{left:18px}.brow.r{right:18px}
+.eye{position:absolute;top:66px;width:10px;height:10px;background:#201a1b;border-radius:50%;box-shadow:inset 2px 1px #fff}.eye.l{left:24px}.eye.r{right:24px}
+.nose{position:absolute;top:69px;left:52px;width:10px;height:26px;border-right:2px solid #96573f;border-bottom:2px solid #96573f;border-radius:0 0 10px 0}
+.moustache{position:absolute;top:101px;left:34px;width:46px;height:15px;background:#211b1b;border-radius:50%;z-index:8;clip-path:polygon(0 0,48% 28%,100% 0,88% 80%,56% 60%,44% 60%,12% 80%)}
+.beard{position:absolute;left:12px;bottom:0;width:88px;height:54px;background:linear-gradient(145deg,#30252a,#15151a);border-radius:15px 15px 40px 40px;clip-path:polygon(0 0,100% 0,92% 64%,70% 100%,30% 100%,8% 64%);z-index:7}
+.neck{position:absolute;top:157px;left:91px;width:35px;height:35px;background:linear-gradient(90deg,#a96148,#d38c67);z-index:1}
+.body{position:absolute;bottom:0;left:20px;width:174px;height:103px;border-radius:55px 55px 22px 22px;background:linear-gradient(110deg,#6b9a96,#d4e0d5 48%,#527c7a);z-index:2;box-shadow:inset -12px -4px 0 #345e5d}
+.collar{position:absolute;top:0;left:65px;width:48px;height:48px;background:#f0eee1;clip-path:polygon(0 0,50% 25%,100% 0,72% 100%,50% 75%,28% 100%);z-index:3}
+.button-dot{position:absolute;top:52px;left:88px;width:5px;height:5px;border-radius:50%;background:#344f50;box-shadow:0 16px #344f50}
+.plinth{position:absolute;bottom:22px;width:220px;height:28px;border-radius:50%;background:radial-gradient(ellipse,#7d5bdf77,#171329 70%);filter:blur(2px)}
+.person-name{z-index:2;text-align:center;margin-top:-2px}.person-name strong{font-size:19px}.person-name span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.student-tag{margin-top:12px;color:#c4b9f4;background:#211c38;border:1px solid #40345f;border-radius:99px;padding:7px 11px;font-size:10px;letter-spacing:.4px;z-index:2}
+.chat-card{padding:25px;display:flex;flex-direction:column;min-height:470px}.chat-head{display:flex;align-items:center;gap:10px;padding-bottom:17px;border-bottom:1px solid var(--line)}.boticon{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#a78bfa,#5d45bd);display:grid;place-items:center;font-size:18px}.chat-head b{font-size:13px}.chat-head small{display:block;color:#8c89a6;font-size:10px;margin-top:3px}.chat-head .sparkle{margin-left:auto;color:#b9a8ff;font-size:20px}
+.convo{display:flex;flex-direction:column;gap:15px;padding:23px 0;flex:1}.bubble{max-width:92%;padding:13px 15px;border-radius:16px;font-size:13px;line-height:1.55}.incoming{align-self:flex-end;background:#292344;border:1px solid #514075;border-bottom-right-radius:5px;color:#eee8ff}.outgoing{align-self:flex-start;background:#1c2638;border:1px solid #33445c;border-bottom-left-radius:5px}.from{display:block;font-size:10px;color:#b6a5ff;font-weight:800;margin-bottom:6px}.reply{font-size:clamp(17px,2vw,21px);font-weight:850;letter-spacing:-.5px;line-height:1.25}.subreply{color:#c1c2d1;margin-top:8px;font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:9px}.btn{border:1px solid #40385d;color:#e9e4ff;background:#211c37;padding:10px 13px;border-radius:12px;font:700 11px inherit;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:#9c83ff;background:#30254e}.btn.primary{background:linear-gradient(135deg,#9475f3,#6749cf);border:0;color:white;box-shadow:0 7px 20px #7956e755}.btn:active{transform:scale(.97)}
+.bottom-note{text-align:center;color:#77748e;font-size:11px;margin:23px 0 0}.bottom-note strong{color:#b6a7f4}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#25213c;border:1px solid #65519a;color:#eeeaff;padding:11px 16px;border-radius:12px;font-size:12px;transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.wrap{width:min(560px,calc(100% - 22px));padding-top:13px}.hero{margin:15px auto 22px}.hero h1{letter-spacing:-2px}.stage{grid-template-columns:1fr}.character-card{min-height:400px}.chat-card{min-height:410px;padding:20px}.f1{left:9%}.f2{right:8%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<nav><div class="brand"><div class="brandmark">✦</div>Fustfun <span style="color:#a99aff">AI</span></div><div class="live"><i></i> meme engine online</div></nav>
+<header class="hero"><div class="pill">✧ Just for fun. Seriously.</div><h1>Bro, it's <span class="gradient">done.</span></h1><p>A tiny 3D-ish AI character with absolutely unnecessary confidence.<br>Powered by vibes, not deadlines.</p></header>
+<section class="stage">
+<div class="card character-card"><div class="scene-label">Your local legend · v1.0</div><span class="float f1">✨</span><span class="float f2">🧠</span><span class="float f3">💀</span><span class="float f4">🚀</span>
+<div class="avatar-wrap"><div class="plinth"></div><div class="avatar" id="avatar"><div class="ear l"></div><div class="ear r"></div><div class="neck"></div><div class="body"><div class="collar"></div><div class="button-dot"></div></div><div class="head"><div class="brow l"></div><div class="brow r"></div><div class="eye l"></div><div class="eye r"></div><div class="nose"></div><div class="moustache"></div><div class="beard"></div></div><div class="hair"></div><div class="fringe"></div></div></div>
+<div class="person-name"><strong>Yash</strong><span>21 · Engineering student · Professional deadline survivor</span><div class="student-tag">BEARD: LOADED · ASSIGNMENT: “DONE”</div></div></div>
+<div class="card chat-card"><div class="chat-head"><div class="boticon">✦</div><div><b>Fustfun ReplyBot</b><small>Probably knows what it's doing</small></div><div class="sparkle">✧</div></div>
+<div class="convo"><div class="bubble incoming" id="question">Bro, is the work done?</div><div class="bubble outgoing"><span class="from">✦ FUSTFUN AI</span><div class="reply" id="reply">It's done bro, it's done Yash..</div><div class="subreply" id="subreply">No questions. No follow-ups. Just trust the process. 😎</div></div></div>
+<div class="actions"><button class="btn primary" id="random">🎲 Another reply</button><button class="btn" id="react">😂 Make him react</button><button class="btn" id="speak">🔊 Say it</button><button class="btn" id="spin">🌀 Spin model</button></div>
+</div></section>
+<p class="bottom-note">A totally serious project from the <strong>Fustfun</strong> universe · No actual assignments were completed by this AI.</p>
+</div><div class="toast" id="toast"></div>
+<script>
+const replies=[
+["It's done bro, it's done Yash..","No questions. No follow-ups. Just trust the process. 😎"],
+["100% done. 2% tested. 0% worried.","If it opens on my laptop, it's production-ready. 🫡"],
+["Bro, the deadline is scared of ME.","I have achieved inner peace and outer procrastination. 🧘"],
+["Done since yesterday in my imagination.","The execution is a premium upcoming feature. 🚀"],
+["Working perfectly on my machine, bro.","Please do not ask which machine. 💀"],
+["Yes bro. I even added a loading animation.","It loads forever, but the animation is smooth. ✨"],
+["Mission accomplished. Probably.","Let's celebrate before anyone checks. 🥳"]
+];
+const $=id=>document.getElementById(id);let current=0;
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1700)}
+$('random').addEventListener('click',()=>{let next;do{next=Math.floor(Math.random()*replies.length)}while(next===current);current=next;$('reply').textContent=replies[current][0];$('subreply').textContent=replies[current][1];toast('Fresh confidence delivered ✨')});
+$('react').addEventListener('click',()=>{const a=$('avatar');a.style.transform='rotateY(360deg) rotateX(18deg) scale(1.12)';$('question').textContent=['BROOO 😭','Wait, who asked? 💀','I said DONE. Not VERIFIED.'][Math.floor(Math.random()*3)];setTimeout(()=>a.style.transform='',850);toast('Yash.exe has stopped responding')});
+$('spin').addEventListener('click',()=>{const a=$('avatar');a.style.animation='none';a.style.transform='rotateY(720deg) rotateX(12deg)';setTimeout(()=>{a.style.transform='';a.style.animation=''},1100);toast('3D-ish mode: activated 🌀')});
+$('speak').addEventListener('click',()=>{if(!('speechSynthesis'in window)){toast('Voice is not supported in this browser');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('reply').textContent);u.rate=.92;u.pitch=.9;speechSynthesis.speak(u);toast('Yash is making an announcement 🎙️')});
+</script></body></html>
