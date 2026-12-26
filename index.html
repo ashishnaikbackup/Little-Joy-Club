@@ -14,27 +14,26 @@ body{margin:0;min-height:100vh;padding:18px;background:radial-gradient(ellipse a
 button{border:0;border-radius:14px;padding:14px 22px;background:linear-gradient(135deg,#a66cff,#6639c9);color:white;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 8px 26px #8b4eff44}
 button:active{transform:scale(.97)}
 .hint{font-size:12px;color:#c9bbdc;margin-top:8px}
+audio{width:min(420px,100%)}
 </style>
 </head>
 <body>
 <main class="wrap">
-<img class="poster" src="https://raw.githubusercontent.com/ashishnaikbackup/Justfun/main/poster.jpg" alt="Yash and AI robot: Yash, it's done bro!" onerror="this.onerror=null;this.src='poster.jpg'">
+<img class="poster" src="./poster.jpg?v=2" alt="Yash and AI robot: Yash, it's done bro!" onerror="this.alt='Poster could not load. Check poster.jpg in the repository root.'">
 <div class="actions">
-<button id="play" type="button">▶ Play short AI reply</button>
-<audio id="reply" src="https://raw.githubusercontent.com/ashishnaikbackup/Justfun/main/voice.mp3" preload="auto"></audio>
+<button id="play" type="button">▶ Play full AI reply</button>
+<audio id="reply" src="./voice.mp3?v=2" preload="metadata" controls></audio>
 </div>
 <div class="hint">“It's done bro, it's done Yash..” 😎</div>
 </main>
 <script>
 const a=document.getElementById('reply'),b=document.getElementById('play');
-a.playbackRate=1.0;
+a.playbackRate=1;
 b.addEventListener('click',async()=>{
- try{
-  if(a.paused){a.currentTime=0;await a.play();b.textContent='⏸ Pause reply'}
-  else{a.pause();b.textContent='▶ Play short AI reply'}
- }catch(e){b.textContent='Audio unavailable — tap again'}
+ try{if(a.paused){a.currentTime=0;await a.play();b.textContent='⏸ Pause reply'}else{a.pause();b.textContent='▶ Play full AI reply'}}
+ catch(e){b.textContent='Tap the audio player to play'}
 });
-a.addEventListener('ended',()=>b.textContent='▶ Play short AI reply');
+a.addEventListener('ended',()=>b.textContent='▶ Play full AI reply');
 </script>
 </body>
 </html>
