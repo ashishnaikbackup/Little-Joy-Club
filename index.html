@@ -13,27 +13,35 @@ body{margin:0;min-height:100vh;padding:18px;background:radial-gradient(ellipse a
 .actions{margin:18px auto;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
 button{border:0;border-radius:14px;padding:14px 22px;background:linear-gradient(135deg,#a66cff,#6639c9);color:white;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 8px 26px #8b4eff44}
 button:active{transform:scale(.97)}
-.hint{font-size:12px;color:#c9bbdc;margin-top:8px}
-audio{width:min(420px,100%)}
+audio{display:block;width:min(520px,100%);margin:14px auto}
+.hint{font-size:13px;color:#c9bbdc;margin-top:8px}
+a{color:#d8c2ff}
 </style>
 </head>
 <body>
 <main class="wrap">
-<img class="poster" src="./poster.jpg?v=2" alt="Yash and AI robot: Yash, it's done bro!" onerror="this.alt='Poster could not load. Check poster.jpg in the repository root.'">
+<img id="poster" class="poster" src="https://raw.githubusercontent.com/ashishnaikbackup/Justfun/main/poster.jpg?v=3" alt="Yash and AI robot: Yash, it's done bro!">
 <div class="actions">
 <button id="play" type="button">▶ Play full AI reply</button>
-<audio id="reply" src="./voice.mp3?v=2" preload="metadata" controls></audio>
 </div>
-<div class="hint">“It's done bro, it's done Yash..” 😎</div>
+<audio id="reply" controls preload="auto">
+ <source src="https://raw.githubusercontent.com/ashishnaikbackup/Justfun/1a1225743b43f066e568e48665e3408009cba1b6/voice.mp3" type="audio/mpeg">
+ Your browser does not support audio playback.
+</audio>
+<div class="hint">“It's done bro, it's done Yash..” 😎<br>Full original recording · normal speed</div>
+<p><a href="https://raw.githubusercontent.com/ashishnaikbackup/Justfun/main/poster.jpg">Open poster image</a></p>
 </main>
 <script>
 const a=document.getElementById('reply'),b=document.getElementById('play');
 a.playbackRate=1;
 b.addEventListener('click',async()=>{
  try{if(a.paused){a.currentTime=0;await a.play();b.textContent='⏸ Pause reply'}else{a.pause();b.textContent='▶ Play full AI reply'}}
- catch(e){b.textContent='Tap the audio player to play'}
+ catch(e){b.textContent='Use the audio controls below'}
 });
 a.addEventListener('ended',()=>b.textContent='▶ Play full AI reply');
+document.getElementById('poster').addEventListener('error',function(){
+ this.alt='Poster image unavailable. Tap “Open poster image” below.';
+});
 </script>
 </body>
 </html>
