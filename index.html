@@ -40,13 +40,45 @@ h1{font:400 clamp(44px,6.4vw,73px)/1.02 'DM Serif Display';letter-spacing:-2px;m
 .note .emoji{font-size:22px}.note h3{font:22px 'DM Serif Display';margin:13px 0 6px}.note p{font-size:12px;color:#747469;line-height:1.6;margin:0}
 footer{border-top:1px solid var(--line);padding:23px 0 32px;display:flex;justify-content:space-between;color:#89877e;font-size:10px;letter-spacing:1px;text-transform:uppercase}
 @media(max-width:720px){.wrap{width:calc(100% - 28px)}nav{height:66px}.brand{font-size:23px}.navright{font-size:8px}.hero{grid-template-columns:1fr;padding:52px 0 20px;gap:15px}.hero-art{height:190px}.sun{width:110px;height:110px}.hero-note{font-size:23px}.sectiontop{margin-top:28px;display:block}.sectiontop p{margin-top:5px}.grid{grid-template-columns:1fr}.notegrid{grid-template-columns:1fr}.note{min-height:125px}.panel{padding:18px}footer{font-size:8px;gap:10px;flex-direction:column;align-items:center}}
+
+/* Little Joy Club — gentle motion polish */
+:root{scroll-padding-top:24px}
+body{background:radial-gradient(ellipse at 12% 8%,#f2eee5 0,transparent 34%),radial-gradient(ellipse at 92% 38%,#f0eaf2 0,transparent 30%),var(--bg)}
+body:after{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#fff5 48%,transparent 72%);background-size:220% 100%;animation:softShimmer 24s ease-in-out infinite}
+@keyframes softShimmer{0%,100%{background-position:120% 0}50%{background-position:-120% 0}}
+nav{animation:fadeDown .8s ease both}
+.hero>div:first-child{animation:riseIn .9s .08s ease both}
+.hero-art{animation:riseIn 1s .18s ease both;box-shadow:0 18px 48px #66775a18}
+.sun{animation:sunFloat 8s ease-in-out infinite;box-shadow:0 0 45px #f7e8ad66}
+.hill{animation:hillDrift 11s ease-in-out infinite alternate}
+.hill.two{animation-delay:-4s}
+.hero-note{animation:noteFloat 6s ease-in-out infinite}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sunFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes hillDrift{from{transform:translateX(-2%) rotate(-7deg)}to{transform:translateX(2%) rotate(-4deg)}}
+@keyframes noteFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.panel,.note{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.panel:hover{transform:translateY(-4px);box-shadow:0 16px 36px #554a3618;border-color:#dcd8ce}
+.note:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 14px 28px #554a3614}
+.play{box-shadow:0 5px 14px #52684c30;transition:transform .25s ease,box-shadow .25s ease}
+.play:hover{transform:scale(1.08);box-shadow:0 8px 22px #52684c44}
+.play:active,.mood:active,.send:active{transform:scale(.96)}
+.music.playing .cover{animation:coverBreathe 3.8s ease-in-out infinite}
+@keyframes coverBreathe{0%,100%{transform:scale(1);box-shadow:0 7px 18px #77836c25}50%{transform:scale(1.06);box-shadow:0 10px 24px #77836c40}}
+.sectiontop{animation:riseIn .7s ease both}
+.moodreply{transition:background .3s ease,transform .3s ease}
+.bubble{animation:chatPop .28s ease both}
+@keyframes chatPop{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+:focus-visible{outline:2px solid #82977b;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style></head>
 <body><div class="wrap">
 <nav><div class="brand">little <span>joy</span> club ✿</div><div class="navright">a soft place to land · take it easy</div></nav>
 <header class="hero"><div><div class="eyebrow">A LITTLE PAUSE FOR YOU</div><h1>Good things grow<br>in <em>gentle places.</em></h1><p class="lead">A cosy corner for soft sounds, kind conversations, little reminders and good vibes. Stay a while. You deserve a breather.</p></div><div class="hero-art"><div class="sun"></div><div class="hill"></div><div class="hill two"></div><div class="hero-note">“Slow down.<br>You're right where<br>you need to be.”</div></div></header>
 <div class="sectiontop"><h2>Your little corner</h2><p>Pick what your heart needs today ♡</p></div>
 <main class="grid">
-<section class="panel music"><div class="panelhead"><h3>Joy Radio</h3><span class="tag">ORIGINAL SOFT AMBIENCE</span></div><div class="track"><div class="cover">🌿</div><div><div class="trackname">A softer kind of day</div><div class="tracksub" id="musicStatus">Gentle ambient tones · made for this little space</div></div></div><div class="controls"><button class="play" id="musicToggle" aria-label="Play soft ambience">▶</button><span class="vol" id="musicLabel">Tap to play a gentle soundscape</span></div><div class="musicnote">Soft instrumental music · tap play when you’re ready. Audio is streamed from Wikimedia Commons.</div><audio id="joyAudio" preload="none" loop playsinline><source src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Wholesome_by_Kevin_MacLeod.ogg" type="audio/ogg"></audio><div class="musicnote">“Wholesome” by Kevin MacLeod · <a href="https://commons.wikimedia.org/wiki/File:Wholesome_by_Kevin_MacLeod.ogg" target="_blank" rel="noopener">track & licence</a> · CC BY 4.0</div></section>
+<section class="panel music"><div class="panelhead"><h3>Joy Radio</h3><span class="tag">ORIGINAL SOFT AMBIENCE</span></div><div class="track"><div class="cover">🌿</div><div><div class="trackname">A softer kind of day</div><div class="tracksub" id="musicStatus">Gentle ambient tones · made for this little space</div></div></div><div class="controls"><button class="play" id="musicToggle" aria-label="Play soft ambience">▶</button><span class="vol" id="musicLabel">Tap to play a gentle soundscape</span></div><div class="musicnote">Soft instrumental music · tap play when you’re ready. Audio is streamed from Wikimedia Commons.</div><audio id="joyAudio" preload="none" loop playsinline><source src="https://orangefreesounds.com/wp-content/uploads/2024/05/Free-relaxing-instrumental-music.mp3" type="audio/mpeg"></audio><div class="musicnote">“Piano Dreamscape” by Alexander Blu · <a href="https://orangefreesounds.com/free-relaxing-instrumental-music/" target="_blank" rel="noopener">track & licence</a> · CC BY 4.0</div></section>
 <section class="panel"><div class="panelhead"><h3>How's your heart?</h3><span class="tag">MOOD CHECK-IN</span></div><div class="moods"><button class="mood" data-mood="sunny">☀️ Happy</button><button class="mood" data-mood="soft">🌷 Soft</button><button class="mood" data-mood="tired">☁️ Tired</button><button class="mood" data-mood="blue">🌧️ Low</button><button class="mood" data-mood="chaos">🌀 All over</button></div><div class="moodreply" id="moodReply">Whatever you're feeling, there's room for it here. Pick a mood, no explanations needed.</div></section>
 <section class="panel"><div class="panelhead"><h3>A little chat</h3><span class="tag">JUST BETWEEN US</span></div><div class="chatbox" id="chatbox" aria-live="polite"><div class="bubble bot">Hey, you. ☁️ Welcome in. Want to tell me how your day is going?</div></div><form class="chatform" id="chatForm"><input id="chatInput" maxlength="240" placeholder="Say whatever's on your mind…" autocomplete="off" aria-label="Your message"><button class="send" type="submit">Send</button></form><div class="musicnote">A tiny friendly chat with simple built-in replies. Your messages stay in this browser.</div></section>
 <section class="panel"><div class="panelhead"><h3>Little reminders</h3><span class="tag">SAVE THIS FEELING</span></div><div class="moodreply" id="reminder">You don't have to bloom every day. Rest is part of growing. 🌱</div><button class="mood" id="newReminder" style="margin-top:12px">Another little reminder ↗</button></section>
@@ -67,8 +99,8 @@ const joyAudio=document.getElementById('joyAudio');
 joyAudio.volume=0.55;
 const musicButton=document.getElementById('musicToggle');
 const musicLabel=document.getElementById('musicLabel');
-joyAudio.addEventListener('playing',()=>{musicButton.textContent='Ⅱ';musicButton.setAttribute('aria-label','Pause soft music');musicLabel.textContent='Now playing · Wholesome — Kevin MacLeod';});
-joyAudio.addEventListener('pause',()=>{musicButton.textContent='▶';musicButton.setAttribute('aria-label','Play soft music');musicLabel.textContent='Paused · your quiet moment is waiting';});
+joyAudio.addEventListener('playing',()=>{document.querySelector('.music').classList.add('playing');musicButton.textContent='Ⅱ';musicButton.setAttribute('aria-label','Pause soft music');musicLabel.textContent='Now playing · Piano Dreamscape — Alexander Blu';});
+joyAudio.addEventListener('pause',()=>{document.querySelector('.music').classList.remove('playing');musicButton.textContent='▶';musicButton.setAttribute('aria-label','Play soft music');musicLabel.textContent='Paused · your quiet moment is waiting';});
 joyAudio.addEventListener('error',()=>{musicLabel.textContent='Could not load the track. Check your internet connection and try again.';});
 musicButton.addEventListener('click',async()=>{if(joyAudio.paused){try{await joyAudio.play();}catch(error){musicLabel.textContent='Tap play again, or check your internet connection.';}}else{joyAudio.pause();}});
 </script></body></html>
