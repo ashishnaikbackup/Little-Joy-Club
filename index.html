@@ -11,8 +11,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 .brand{font-size:13px;font-weight:850;letter-spacing:2.5px;color:#b9a8ff;text-transform:uppercase;margin-bottom:23px}.brand span{color:#77728e;font-weight:500;letter-spacing:1px}
 h1{font-size:clamp(32px,6vw,54px);letter-spacing:-2.5px;line-height:1.05;margin:0 0 8px}.sub{font-size:13px;color:var(--muted);margin:0 0 15px}
 .stage{height:360px;position:relative;display:grid;place-items:center;perspective:900px}
-.glow{position:absolute;width:280px;height:280px;border-radius:50%;background:#8b68ff20;filter:blur(32px)}
-.man{width:240px;height:320px;position:relative;transform-style:preserve-3d;animation:float 4.5s ease-in-out infinite;filter:drop-shadow(0 25px 24px #0009)}
+.portrait{position:relative;z-index:2;width:240px;height:263px;object-fit:cover;object-position:center;border-radius:42% 42% 28% 28%;filter:drop-shadow(0 24px 24px #0009);animation:float 4.5s ease-in-out infinite;transition:transform .6s}.glow{position:absolute;width:280px;height:280px;border-radius:50%;background:#8b68ff20;filter:blur(32px)}
+.man{display:none;width:240px;height:320px;position:relative;transform-style:preserve-3d;animation:float 4.5s ease-in-out infinite;filter:drop-shadow(0 25px 24px #0009)}
 @keyframes float{0%,100%{transform:translateY(3px) rotateY(-7deg)}50%{transform:translateY(-9px) rotateY(7deg)}}
 .shoulders{position:absolute;bottom:0;left:15px;width:210px;height:125px;border-radius:100px 100px 24px 24px;background:linear-gradient(110deg,#315b68,#6c9b9b 45%,#254955);box-shadow:inset -13px -8px 0 #193b48,inset 8px 7px 15px #a4d5cc55}
 .shirtline{position:absolute;top:0;left:78px;width:54px;height:68px;background:#e2e7dc;clip-path:polygon(0 0,50% 24%,100% 0,75% 100%,50% 76%,25% 100%);filter:drop-shadow(0 2px 2px #1b333b)}
@@ -45,7 +45,7 @@ button{border:1px solid #494064;background:#211b37;color:#eeeaff;padding:11px 15
 <h1 id="headline">A message for Yash.</h1>
 <p class="sub">He said AI couldn't do it. So… we made a tiny entrance. 😏</p>
 <section class="stage">
-<div class="glow"></div>
+<div class="glow"></div><img class="portrait" id="portrait" src="yash-3d.jpg" alt="3D cartoon portrait of Yash">
 <div class="bubble" id="bubble">Yash, it's done bro. 😎<small>— YOUR AI ASSISTANT</small></div>
 <div class="reaction">✨</div><div class="reaction two">🤝</div>
 <div class="man" id="man" aria-label="Stylised 3D cartoon man with a full beard and casual shirt">
@@ -69,5 +69,5 @@ function sayLine(){n=(n+1)%lines.length;$('bubble').innerHTML=lines[n][0]+'<smal
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1500)}
 $('again').addEventListener('click',sayLine);
 $('voice').addEventListener('click',()=>{if(!('speechSynthesis'in window)){toast('Voice playback is not supported here');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lines[n][0].replace(/[😎💀☕😂🎉🤝]/gu,''));u.rate=.94;u.pitch=.88;speechSynthesis.speak(u);toast('AI voice activated 🎙️')});
-$('mood').addEventListener('click',()=>{const m=$('man');m.style.animation='none';m.style.transform='rotateY(360deg) scale(1.07)';$('headline').textContent=['Told you, Yash. 😌','AI said: easy work.','Still think AI can’t? 👀'][Math.floor(Math.random()*3)];setTimeout(()=>{m.style.transform='';m.style.animation=''},900);toast('Main character energy activated ✨')});
+$('mood').addEventListener('click',()=>{const m=$('portrait');m.style.animation='none';m.style.transform='rotateY(360deg) scale(1.07)';$('headline').textContent=['Told you, Yash. 😌','AI said: easy work.','Still think AI can’t? 👀'][Math.floor(Math.random()*3)];setTimeout(()=>{m.style.transform='';m.style.animation='float 4.5s ease-in-out infinite'},900);toast('Main character energy activated ✨')});
 </script></body></html>
