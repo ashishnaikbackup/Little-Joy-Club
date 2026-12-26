@@ -3,219 +3,147 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f5ef">
-<meta name="description" content="Little Joy Club — soft sounds, kind words, little chats and good vibes.">
+<meta name="description" content="Little Joy Club — a soft place for music, tiny games and kind moments.">
 <title>Little Joy Club ✿</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f8f5ef;--paper:#fffdf9;--ink:#343a32;--muted:#818277;--sage:#71866f;--sage2:#e8eee4;--pink:#f3e3df;--lav:#ece8f5;--yellow:#f5efd9;--line:#eae5dc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#b4a995 0.55px,transparent .55px);background-size:8px 8px}
-.wrap{width:min(1080px,calc(100% - 38px));margin:auto;position:relative}
-nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font:26px 'DM Serif Display';letter-spacing:-.5px}.brand span{color:var(--sage)}.navright{font-size:11px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}
-.hero{padding:68px 0 35px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:25px}
-.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--sage);font-weight:700;text-transform:uppercase}
-h1{font:400 clamp(44px,6.4vw,73px)/1.02 'DM Serif Display';letter-spacing:-2px;margin:17px 0 16px}h1 em{color:var(--sage);font-weight:400}.lead{color:var(--muted);font-size:15px;line-height:1.8;max-width:490px}
-.hero-art{height:245px;border-radius:30px;background:linear-gradient(140deg,#e9eee5,#f5e7e1 55%,#eee9f6);position:relative;overflow:hidden;display:grid;place-items:center}
-.sun{position:absolute;width:142px;height:142px;border-radius:50%;background:#f7e8ad;top:24px;right:35px;opacity:.9}
-.hill{position:absolute;bottom:-50px;width:115%;height:150px;border-radius:50% 50% 0 0;background:#b9cbb1;transform:rotate(-7deg)}.hill.two{bottom:-77px;left:-40px;background:#d3bdb5;transform:rotate(8deg)}
-.hero-note{position:relative;z-index:2;font:italic 26px/1.25 'DM Serif Display';text-align:center;color:#566451;padding:20px;max-width:280px}
-.sectiontop{display:flex;align-items:end;justify-content:space-between;margin:35px 0 15px}.sectiontop h2{font:30px 'DM Serif Display';margin:0}.sectiontop p{color:var(--muted);font-size:12px;margin:0}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:17px}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 8px 26px #554a3610}
-.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panelhead h3{font:24px 'DM Serif Display';margin:0}.tag{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:var(--sage);font-weight:700}
-.music{background:linear-gradient(125deg,#e9eee5,#f0eaf5);border:0;min-height:230px;position:relative;overflow:hidden}
-.music:after{content:"♫";position:absolute;right:23px;top:16px;font:100px 'DM Serif Display';color:#fff9;transform:rotate(12deg)}
-.music .panelhead,.music .track,.music .controls,.music .musicnote{position:relative;z-index:1}
-.track{display:flex;align-items:center;gap:15px;margin:22px 0 17px}.cover{width:62px;height:62px;border-radius:17px;background:linear-gradient(145deg,#f8e7b9,#c7d6bf);display:grid;place-items:center;font-size:27px;box-shadow:0 7px 18px #77836c25}
-.trackname{font:22px 'DM Serif Display'}.tracksub{font-size:11px;color:#6d7769;margin-top:4px}
-.controls{display:flex;align-items:center;gap:12px}.play{width:43px;height:43px;border:0;border-radius:50%;background:var(--sage);color:white;font-size:17px;cursor:pointer}.vol{font-size:11px;color:#687464}.musicnote{font-size:10px;color:#687464;margin-top:11px}.musicnote a{color:#536c50;text-underline-offset:2px}
-.moods{display:flex;gap:9px;flex-wrap:wrap}.mood{border:1px solid var(--line);background:white;border-radius:99px;padding:10px 13px;font:500 12px 'DM Sans';cursor:pointer;color:var(--ink);transition:.2s}.mood:hover,.mood.active{background:var(--sage2);border-color:#c5d2bf}
-.moodreply{background:#f6f3ec;border-radius:14px;padding:15px;margin-top:15px;color:#62665b;font:italic 17px/1.5 'DM Serif Display';min-height:75px}
-.chatbox{height:270px;overflow:auto;background:#faf8f3;border-radius:15px;padding:13px;display:flex;flex-direction:column;gap:10px}
-.bubble{max-width:88%;padding:11px 13px;border-radius:14px;font-size:12px;line-height:1.6}.bot{align-self:flex-start;background:#e9eee5;border-bottom-left-radius:4px}.you{align-self:flex-end;background:#f1e6e2;border-bottom-right-radius:4px}
-.chatform{display:flex;gap:8px;margin-top:11px}.chatform input{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;background:white;font:12px 'DM Sans';outline:none}.chatform input:focus{border-color:#a9bba2}.send{border:0;background:var(--sage);color:white;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer}
-.notegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:17px 0 55px}.note{border-radius:18px;padding:20px;min-height:160px;display:flex;flex-direction:column}.note:nth-child(1){background:var(--pink)}.note:nth-child(2){background:var(--lav)}.note:nth-child(3){background:var(--yellow)}
-.note .emoji{font-size:22px}.note h3{font:22px 'DM Serif Display';margin:13px 0 6px}.note p{font-size:12px;color:#747469;line-height:1.6;margin:0}
-footer{border-top:1px solid var(--line);padding:23px 0 32px;display:flex;justify-content:space-between;color:#89877e;font-size:10px;letter-spacing:1px;text-transform:uppercase}
-@media(max-width:720px){.wrap{width:calc(100% - 28px)}nav{height:66px}.brand{font-size:23px}.navright{font-size:8px}.hero{grid-template-columns:1fr;padding:52px 0 20px;gap:15px}.hero-art{height:190px}.sun{width:110px;height:110px}.hero-note{font-size:23px}.sectiontop{margin-top:28px;display:block}.sectiontop p{margin-top:5px}.grid{grid-template-columns:1fr}.notegrid{grid-template-columns:1fr}.note{min-height:125px}.panel{padding:18px}footer{font-size:8px;gap:10px;flex-direction:column;align-items:center}}
-
-/* Little Joy Club — gentle motion polish */
-:root{scroll-padding-top:24px}
-body{background:radial-gradient(ellipse at 12% 8%,#f2eee5 0,transparent 34%),radial-gradient(ellipse at 92% 38%,#f0eaf2 0,transparent 30%),var(--bg)}
-body:after{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#fff5 48%,transparent 72%);background-size:220% 100%;animation:softShimmer 24s ease-in-out infinite}
-@keyframes softShimmer{0%,100%{background-position:120% 0}50%{background-position:-120% 0}}
-nav{animation:fadeDown .8s ease both}
-.hero>div:first-child{animation:riseIn .9s .08s ease both}
-.hero-art{animation:riseIn 1s .18s ease both;box-shadow:0 18px 48px #66775a18}
-.sun{animation:sunFloat 8s ease-in-out infinite;box-shadow:0 0 45px #f7e8ad66}
-.hill{animation:hillDrift 11s ease-in-out infinite alternate}
-.hill.two{animation-delay:-4s}
-.hero-note{animation:noteFloat 6s ease-in-out infinite}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes sunFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes hillDrift{from{transform:translateX(-2%) rotate(-7deg)}to{transform:translateX(2%) rotate(-4deg)}}
-@keyframes noteFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.panel,.note{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
-.panel:hover{transform:translateY(-4px);box-shadow:0 16px 36px #554a3618;border-color:#dcd8ce}
-.note:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 14px 28px #554a3614}
-.play{box-shadow:0 5px 14px #52684c30;transition:transform .25s ease,box-shadow .25s ease}
-.play:hover{transform:scale(1.08);box-shadow:0 8px 22px #52684c44}
-.play:active,.mood:active,.send:active{transform:scale(.96)}
-.music.playing .cover{animation:coverBreathe 3.8s ease-in-out infinite}
-@keyframes coverBreathe{0%,100%{transform:scale(1);box-shadow:0 7px 18px #77836c25}50%{transform:scale(1.06);box-shadow:0 10px 24px #77836c40}}
-.sectiontop{animation:riseIn .7s ease both}
-.moodreply{transition:background .3s ease,transform .3s ease}
-.bubble{animation:chatPop .28s ease both}
-@keyframes chatPop{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-:focus-visible{outline:2px solid #82977b;outline-offset:3px}
+:root{--bg:#f8f5ef;--paper:#fffdf9;--ink:#394238;--muted:#85877c;--sage:#74896f;--sage2:#e8eee4;--pink:#f4e5e1;--lav:#eeeaf5;--butter:#f5efd9;--line:#eae5dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 4%,#f0eee5,transparent 34%),radial-gradient(ellipse at 90% 35%,#f0eaf2,transparent 30%),var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:radial-gradient(#b4a995 .55px,transparent .55px);background-size:8px 8px}
+.wrap{width:min(1050px,calc(100% - 32px));margin:auto}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font:26px 'DM Serif Display';letter-spacing:-.5px}.brand span{color:var(--sage)}.navright{font-size:10px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}
+.hero{padding:60px 0 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center}
+.eyebrow,.tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);font-weight:700}
+h1{font:clamp(44px,6vw,72px)/1.02 'DM Serif Display';letter-spacing:-2px;margin:16px 0}.hero h1 em{color:var(--sage);font-weight:400}
+.lead{max-width:490px;color:var(--muted);font-size:14px;line-height:1.85}
+.hero-art{height:240px;border-radius:30px;position:relative;overflow:hidden;display:grid;place-items:center;background:linear-gradient(140deg,#e9eee5,#f5e7e1 55%,#eee9f6);box-shadow:0 18px 45px #66775a18}
+.sun{position:absolute;width:130px;height:130px;border-radius:50%;background:#f7e8ad;right:30px;top:20px;animation:float 8s ease-in-out infinite}
+.hill{position:absolute;bottom:-65px;width:120%;height:160px;border-radius:50% 50% 0 0;background:#b9cbb1;transform:rotate(-7deg);animation:drift 12s ease-in-out infinite alternate}.hill.two{bottom:-88px;left:-30px;background:#d3bdb5;transform:rotate(8deg);animation-delay:-4s}
+.hero-note{position:relative;z-index:2;text-align:center;font:italic 25px/1.3 'DM Serif Display';color:#566451;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}@keyframes drift{to{transform:translateX(2%) rotate(-4deg)}}
+.sectiontop{display:flex;align-items:end;justify-content:space-between;margin:28px 0 14px}.sectiontop h2{font:30px 'DM Serif Display';margin:0}.sectiontop p{font-size:11px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:21px;box-shadow:0 8px 26px #554a360b;transition:transform .3s,box-shadow .3s}
+.panel:hover{transform:translateY(-3px);box-shadow:0 15px 34px #554a3615}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.panelhead h3{font:24px 'DM Serif Display';margin:0}.tag{font-size:9px;letter-spacing:1.2px;white-space:nowrap}
+.music{background:linear-gradient(130deg,#e9eee5,#f1eaf4);border:0;overflow:hidden;position:relative}.music:after{content:"♫";position:absolute;right:18px;top:15px;font:95px 'DM Serif Display';color:#fff8;pointer-events:none}
+.music>*{position:relative;z-index:1}
+.track{display:flex;align-items:center;gap:13px;margin:18px 0}.cover{width:58px;height:58px;flex:none;border-radius:17px;background:linear-gradient(145deg,#f8e7b9,#c7d6bf);display:grid;place-items:center;font-size:26px;box-shadow:0 7px 18px #77836c25}
+.trackname{font:22px 'DM Serif Display'}.tracksub{font-size:11px;color:#6d7769;margin-top:3px}
+.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.play,.roundbtn{border:0;cursor:pointer;border-radius:50%;width:42px;height:42px;background:var(--sage);color:white;font-size:16px;box-shadow:0 5px 14px #52684c25;transition:transform .2s}.roundbtn{width:34px;height:34px;background:#ffffffa8;color:#52664e;box-shadow:none}.play:hover,.roundbtn:hover{transform:scale(1.07)}.music-status{font-size:10px;color:#687464}
+.station-row{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.station{border:1px solid #d9dfd4;border-radius:99px;background:#ffffff80;color:#596a55;padding:7px 11px;font:11px 'DM Sans';cursor:pointer}.station.active{background:#71866f;color:white;border-color:#71866f}
+.music-tools{display:flex;align-items:center;gap:10px;margin-top:10px}.music-tools label{font-size:10px;color:#687464}.music-tools input{width:95px;accent-color:var(--sage)}.music-note{font-size:9px;color:#687464;margin-top:10px}
+.moods{display:flex;gap:8px;flex-wrap:wrap}.mood{border:1px solid var(--line);background:white;border-radius:99px;padding:9px 12px;font:11px 'DM Sans';cursor:pointer;color:var(--ink);transition:.2s}.mood:hover,.mood.active{background:var(--sage2);border-color:#c5d2bf}
+.reply{background:#f6f3ec;border-radius:14px;padding:14px;margin-top:14px;color:#62665b;font:italic 17px/1.5 'DM Serif Display';min-height:70px}
+.chatbox{height:230px;overflow:auto;background:#faf8f3;border-radius:15px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.bubble{max-width:88%;padding:10px 12px;border-radius:14px;font-size:11px;line-height:1.6;animation:pop .25s ease}.bot{align-self:flex-start;background:#e9eee5;border-bottom-left-radius:4px}.you{align-self:flex-end;background:#f1e6e2;border-bottom-right-radius:4px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.chatform{display:flex;gap:7px;margin-top:10px}.chatform input{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;padding:11px;background:white;font:11px 'DM Sans';outline:none}.send{border:0;background:var(--sage);color:white;border-radius:12px;padding:0 14px;font-weight:700;cursor:pointer}
+.playroom{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{background:linear-gradient(145deg,#fbf8f1,#f3f0f5);border:1px solid #ebe6de;border-radius:18px;padding:16px}.mini .emoji{font-size:23px}.mini h4{font:21px 'DM Serif Display';margin:8px 0 4px}.mini p{font-size:11px;line-height:1.6;color:var(--muted);min-height:34px}.result{font-size:10px;color:#687464;min-height:20px;margin-top:8px;line-height:1.5}
+.bubble-game{height:75px;display:flex;align-items:center;justify-content:space-around}.bubble-pop{border:1px solid #b9cbb8;background:radial-gradient(circle at 35% 30%,#fff,#dce9e2 65%,#c9d8d1);color:#91a99c;border-radius:50%;width:32px;height:32px;cursor:pointer;box-shadow:inset -4px -5px 9px #9eb8aa55,0 4px 10px #aab7ad33;animation:bob 2.8s ease-in-out infinite}.bubble-pop:nth-child(2){animation-delay:-.7s;width:25px;height:25px}.bubble-pop:nth-child(3){animation-delay:-1.3s;width:40px;height:40px}.bubble-pop:nth-child(4){animation-delay:-.3s}.bubble-pop:nth-child(5){animation-delay:-1.8s;width:29px;height:29px}@keyframes bob{50%{transform:translateY(-8px)}}.bubble-pop.popped{opacity:.15;transform:scale(.1);pointer-events:none}
+.breath-wrap{height:80px;display:grid;place-items:center}.orb{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#d8e6d4);color:#64785f;font:italic 11px 'DM Serif Display';box-shadow:0 5px 25px #9aaf923b}.orb.go{animation:breathe 8s ease-in-out infinite}@keyframes breathe{0%,100%{transform:scale(.78)}50%{transform:scale(1.25)}}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.wall-note{background:#f5eee9;border-radius:13px;padding:11px;font:italic 14px/1.4 'DM Serif Display';color:#6e7168;overflow-wrap:anywhere}.wall-note:nth-child(3n+2){background:#eef1e9}.wall-note:nth-child(3n){background:#f0edf6}
+.notegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0 45px}.note{border-radius:18px;padding:19px;min-height:135px}.note:nth-child(1){background:var(--pink)}.note:nth-child(2){background:var(--lav)}.note:nth-child(3){background:var(--butter)}.note h3{font:21px 'DM Serif Display';margin:10px 0 5px}.note p{font-size:11px;line-height:1.6;color:#747469;margin:0}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify-content:space-between;color:#89877e;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+button:focus-visible,input:focus-visible{outline:2px solid #82977b;outline-offset:3px}
+@media(max-width:720px){.wrap{width:calc(100% - 26px)}nav{height:64px}.brand{font-size:23px}.navright{font-size:8px}.hero{grid-template-columns:1fr;padding:42px 0 22px;gap:13px}.hero-art{height:180px}.sun{width:105px;height:105px}.hero-note{font-size:22px}.sectiontop{display:block;margin-top:25px}.sectiontop p{margin-top:5px}.grid{grid-template-columns:1fr}.playroom{grid-template-columns:1fr}.notegrid{grid-template-columns:1fr}.note{min-height:105px}.wall{grid-template-columns:1fr 1fr}footer{flex-direction:column;align-items:center;gap:9px}.panel{padding:17px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-
-.playroom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.mini-game{background:linear-gradient(145deg,#fbf8f1,#f3f0f5);border:1px solid #ebe6de;border-radius:18px;padding:17px;min-width:0}
-.game-emoji{font-size:24px}.mini-game h4{font:21px 'DM Serif Display';margin:9px 0 5px}.mini-game p,.wall-intro{font-size:12px;line-height:1.65;color:var(--muted)}
-.game-result{font-size:11px;color:#687464;line-height:1.5;margin-top:10px;min-height:18px}
-.bubble-game{height:90px;display:flex;align-items:center;justify-content:space-around;overflow:hidden}
-.float-bubble{border:1px solid #b9cbb8;background:radial-gradient(circle at 35% 30%,#fff,#dce9e2 65%,#c9d8d1);color:#91a99c;border-radius:50%;width:33px;height:33px;cursor:pointer;box-shadow:inset -4px -5px 9px #9eb8aa55,0 4px 10px #aab7ad33;animation:bubbleBob 2.8s ease-in-out infinite}
-.float-bubble:nth-child(2){animation-delay:-.7s;width:25px;height:25px}.float-bubble:nth-child(3){animation-delay:-1.3s;width:40px;height:40px}.float-bubble:nth-child(4){animation-delay:-.3s}.float-bubble:nth-child(5){animation-delay:-1.8s;width:29px;height:29px}
-@keyframes bubbleBob{0%,100%{transform:translateY(5px)}50%{transform:translateY(-9px)}}
-.float-bubble.popped{opacity:.15;transform:scale(.1);pointer-events:none}
-.breath-wrap{height:90px;display:grid;place-items:center}
-.breath-orb{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#d8e6d4);color:#64785f;font:italic 12px 'DM Serif Display';box-shadow:0 5px 25px #9aaf923b}
-.breath-orb.breathing{animation:breatheCycle 8s ease-in-out infinite}
-@keyframes breatheCycle{0%,100%{transform:scale(.78);opacity:.78}50%{transform:scale(1.25);opacity:1}}
-.wall-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
-.wall-note{background:#f5eee9;border-radius:13px;padding:12px;font:italic 15px/1.45 'DM Serif Display';color:#6e7168;overflow-wrap:anywhere}
-.wall-note:nth-child(3n+2){background:#eef1e9}.wall-note:nth-child(3n){background:#f0edf6}
-@media(max-width:720px){.playroom-grid{grid-template-columns:1fr}.wall-notes{grid-template-columns:1fr 1fr}}
-
-/* Joy Radio mood-station styling */
-.music{background:linear-gradient(135deg,#e8eee4 0%,#f2edf2 58%,#f6eae4 100%);min-height:0}
-.music:after{opacity:.42;pointer-events:none}
-.track-meta{min-width:0}.trackname{font-size:24px}
-.mood-label{font-size:11px;color:#6c7668;margin:8px 0}
-.radio-moods{display:flex;gap:7px;flex-wrap:wrap;position:relative;z-index:2}
-.radio-mood{border:1px solid #dce3d8;background:#ffffffb8;color:#566451;border-radius:99px;padding:8px 11px;font:500 11px 'DM Sans';cursor:pointer;transition:.2s}
-.radio-mood:hover,.radio-mood.active{background:#71866f;color:white;border-color:#71866f;transform:translateY(-1px)}
-.radio-controls{display:flex;align-items:center;gap:12px;margin:17px 0 10px;position:relative;z-index:2}
-.radio-skip,.radio-shuffle{border:0;background:#ffffffb8;color:#596b55;width:35px;height:35px;border-radius:50%;cursor:pointer;font-size:14px;transition:.2s}
-.radio-skip:hover,.radio-shuffle:hover,.radio-shuffle.active{background:#dce7d8;transform:scale(1.06)}
-.radio-controls .play{width:48px;height:48px;font-size:18px}
-.track-progress{display:flex;align-items:center;gap:9px;font-size:10px;color:#6d7769;position:relative;z-index:2}
-.track-progress input,.radio-volume input{flex:1;min-width:0;accent-color:#71866f;cursor:pointer}
-.radio-status{font-size:11px;color:#657360;margin-top:9px;min-height:17px;position:relative;z-index:2}
-.radio-volume{display:flex;align-items:center;gap:9px;margin-top:7px;font-size:12px;max-width:190px;position:relative;z-index:2}
-.radio-volume input{width:110px}
-.musicnote{position:relative;z-index:2;line-height:1.55}
-@media(max-width:720px){.radio-moods{gap:6px}.radio-mood{padding:9px 10px}.radio-controls{margin-top:14px}}
-</style></head>
+</style>
+</head>
 <body><div class="wrap">
 <nav><div class="brand">little <span>joy</span> club ✿</div><div class="navright">a soft place to land · take it easy</div></nav>
-<header class="hero"><div><div class="eyebrow">A LITTLE PAUSE FOR YOU</div><h1>Good things grow<br>in <em>gentle places.</em></h1><p class="lead">A cosy corner for soft sounds, kind conversations, little reminders and good vibes. Stay a while. You deserve a breather.</p></div><div class="hero-art"><div class="sun"></div><div class="hill"></div><div class="hill two"></div><div class="hero-note">“Slow down.<br>You're right where<br>you need to be.”</div></div></header>
+<header class="hero"><div><div class="eyebrow">A LITTLE PAUSE FOR YOU</div><h1>Good things grow<br>in <em>gentle places.</em></h1><p class="lead">A cosy corner for soft sounds, kind conversations, little games and good vibes. Stay a while. You deserve a breather.</p></div><div class="hero-art"><div class="sun"></div><div class="hill"></div><div class="hill two"></div><div class="hero-note">“Slow down.<br>You're right where<br>you need to be.”</div></div></header>
 <div class="sectiontop"><h2>Your little corner</h2><p>Pick what your heart needs today ♡</p></div>
 <main class="grid">
-<section class="panel music" id="joyRadio">
- <div class="panelhead"><h3>Joy Radio</h3><span class="tag">YOUR LITTLE SOUNDTRACK</span></div>
- <div class="track"><div class="cover" id="albumArt">🌿</div><div class="track-meta"><div class="trackname" id="trackName">Piano Dreamscape</div><div class="tracksub" id="trackArtist">Alexander Blu · dreamy ambient piano</div></div></div>
- <div class="mood-label">What kind of feeling do you need?</div>
- <div class="radio-moods"><button class="radio-mood active" data-radio-mood="calm">🌿 Calm</button><button class="radio-mood" data-radio-mood="happy">☀️ Happy</button><button class="radio-mood" data-radio-mood="focus">📖 Focus</button><button class="radio-mood" data-radio-mood="sleep">🌙 Sleepy</button></div>
- <div class="radio-controls"><button class="radio-skip" id="prevTrack" aria-label="Previous track">⏮</button><button class="play" id="musicToggle" aria-label="Play music">▶</button><button class="radio-skip" id="nextTrack" aria-label="Next track">⏭</button><button class="radio-shuffle" id="shuffleTrack" aria-label="Toggle shuffle">⤨</button></div>
- <div class="track-progress"><span id="currentTime">0:00</span><input id="seekTrack" type="range" min="0" max="100" value="0" aria-label="Seek through track"><span id="totalTime">--:--</span></div>
- <div class="radio-status" id="musicLabel" role="status" aria-live="polite">Choose a mood, then press play.</div>
- <div class="radio-volume"><span>🔈</span><input id="volumeTrack" type="range" min="0" max="100" value="48" aria-label="Music volume"><span>🔊</span></div>
- <audio id="joyAudio" preload="none" playsinline></audio>
- <div class="musicnote" id="trackCredit">Music: Piano Dreamscape · <a href="https://orangefreesounds.com/free-relaxing-instrumental-music/" target="_blank" rel="noopener">source & licence</a> · CC BY 4.0</div>
- <div class="musicnote">Tracks rotate automatically. Streaming needs an internet connection; tap play to start.</div>
+<section class="panel music" id="radioPanel">
+ <div class="panelhead"><h3>Joy Radio</h3><span class="tag">MADE IN THIS LITTLE SPACE</span></div>
+ <div class="track"><div class="cover" id="albumArt">🌿</div><div><div class="trackname" id="trackName">Soft garden</div><div class="tracksub" id="trackArtist">Warm ambient tones · no internet needed</div></div></div>
+ <div class="controls"><button class="play" id="musicToggle" type="button" aria-label="Play music">▶</button><button class="roundbtn" id="prevTrack" type="button" aria-label="Previous sound">‹</button><button class="roundbtn" id="nextTrack" type="button" aria-label="Next sound">›</button><button class="roundbtn" id="shuffleTrack" type="button" aria-label="Shuffle sounds">⤨</button><span class="music-status" id="musicLabel">Tap play to start your soundscape</span></div>
+ <div class="station-row"><button class="station active" data-station="calm">🌿 Calm</button><button class="station" data-station="happy">☀️ Happy</button><button class="station" data-station="focus">📖 Focus</button><button class="station" data-station="sleep">🌙 Sleep</button></div>
+ <div class="music-tools"><label for="volumeTrack">Volume</label><input id="volumeTrack" type="range" min="0" max="100" value="45"></div>
+ <div class="music-note">Original ambient soundscapes generated in your browser. No external music links or downloads. Tap Next to rotate.</div>
 </section>
-<section class="panel"><div class="panelhead"><h3>How's your heart?</h3><span class="tag">MOOD CHECK-IN</span></div><div class="moods"><button class="mood" data-mood="sunny">☀️ Happy</button><button class="mood" data-mood="soft">🌷 Soft</button><button class="mood" data-mood="tired">☁️ Tired</button><button class="mood" data-mood="blue">🌧️ Low</button><button class="mood" data-mood="chaos">🌀 All over</button></div><div class="moodreply" id="moodReply">Whatever you're feeling, there's room for it here. Pick a mood, no explanations needed.</div></section>
-<section class="panel"><div class="panelhead"><h3>A little chat</h3><span class="tag">JUST BETWEEN US</span></div><div class="chatbox" id="chatbox" aria-live="polite"><div class="bubble bot">Hey, you. ☁️ Welcome in. Want to tell me how your day is going?</div></div><form class="chatform" id="chatForm"><input id="chatInput" maxlength="240" placeholder="Say whatever's on your mind…" autocomplete="off" aria-label="Your message"><button class="send" type="submit">Send</button></form><div class="musicnote">A tiny friendly chat with simple built-in replies. Your messages stay in this browser.</div></section>
-<section class="panel"><div class="panelhead"><h3>Little reminders</h3><span class="tag">SAVE THIS FEELING</span></div><div class="moodreply" id="reminder">You don't have to bloom every day. Rest is part of growing. 🌱</div><button class="mood" id="newReminder" style="margin-top:12px">Another little reminder ↗</button></section>
+<section class="panel"><div class="panelhead"><h3>How's your heart?</h3><span class="tag">MOOD CHECK-IN</span></div><div class="moods"><button class="mood" data-mood="sunny">☀️ Happy</button><button class="mood" data-mood="soft">🌷 Soft</button><button class="mood" data-mood="tired">☁️ Tired</button><button class="mood" data-mood="blue">🌧️ Low</button><button class="mood" data-mood="chaos">🌀 All over</button></div><div class="reply" id="moodReply">Whatever you're feeling, there's room for it here. Pick a mood, no explanations needed.</div></section>
+<section class="panel"><div class="panelhead"><h3>A little chat</h3><span class="tag">JUST BETWEEN US</span></div><div class="chatbox" id="chatbox" aria-live="polite"><div class="bubble bot">Hey, you. ☁️ Welcome in. Want to tell me how your day is going?</div></div><form class="chatform" id="chatForm"><input id="chatInput" maxlength="240" placeholder="Say whatever's on your mind…" autocomplete="off" aria-label="Your message"><button class="send" type="submit">Send</button></form><div class="music-note">A tiny local chat with simple built-in replies. No account needed.</div></section>
+<section class="panel"><div class="panelhead"><h3>Little reminders</h3><span class="tag">SAVE THIS FEELING</span></div><div class="reply" id="reminder">You don't have to bloom every day. Rest is part of growing. 🌱</div><button class="mood" id="newReminder" type="button" style="margin-top:12px">Another little reminder ↗</button></section>
 </main>
-
-<section class="panel extras-panel" style="margin-top:18px">
- <div class="panelhead"><h3>Little playroom</h3><span class="tag">NO SCORES · JUST FUN</span></div>
- <div class="playroom-grid">
-  <article class="mini-game">
-   <div class="game-emoji">🌼</div><h4>Petal picker</h4><p>Pick a petal and let a tiny kind thought find you.</p>
-   <button class="mood" id="petalBtn" type="button">Pick a petal ✿</button><div class="game-result" id="petalResult">A little surprise is waiting.</div>
-  </article>
-  <article class="mini-game">
-   <div class="game-emoji">🫧</div><h4>Bubble pop</h4><p>Tap bubbles as they float by. Take a tiny brain break.</p>
-   <div class="bubble-game" id="bubbleGame" aria-label="Bubble popping game"><button type="button" class="float-bubble">○</button><button type="button" class="float-bubble">○</button><button type="button" class="float-bubble">○</button><button type="button" class="float-bubble">○</button><button type="button" class="float-bubble">○</button></div>
-   <div class="game-result" id="bubbleScore">Popped: 0</div>
-  </article>
-  <article class="mini-game">
-   <div class="game-emoji">🌙</div><h4>Slow breathing</h4><p>Follow the little circle. Inhale, exhale, and let your shoulders drop.</p>
-   <div class="breath-wrap"><div class="breath-orb" id="breathOrb">breathe</div></div><button type="button" class="mood" id="breathBtn">Start a calm minute</button><div class="game-result" id="breathText">No rush. Just one breath.</div>
-  </article>
- </div>
+<div class="sectiontop"><h2>Little playroom</h2><p>No pressure. Just tiny happy distractions ♡</p></div>
+<section class="playroom">
+ <article class="mini"><div class="emoji">🌼</div><h4>Petal picker</h4><p>Pick a petal and let a kind thought find you.</p><button class="mood" id="petalBtn" type="button">Pick a petal ✿</button><div class="result" id="petalResult">A little surprise is waiting.</div></article>
+ <article class="mini"><div class="emoji">🫧</div><h4>Bubble pop</h4><p>Tap all five bubbles. Then a fresh set appears.</p><div class="bubble-game" id="bubbleGame"><button class="bubble-pop" type="button" aria-label="Pop bubble">○</button><button class="bubble-pop" type="button" aria-label="Pop bubble">○</button><button class="bubble-pop" type="button" aria-label="Pop bubble">○</button><button class="bubble-pop" type="button" aria-label="Pop bubble">○</button><button class="bubble-pop" type="button" aria-label="Pop bubble">○</button></div><div class="result" id="bubbleScore">Popped: 0</div></article>
+ <article class="mini"><div class="emoji">🌙</div><h4>Breathing break</h4><p>Follow the circle. Inhale gently, exhale slowly.</p><div class="breath-wrap"><div class="orb" id="breathOrb">breathe</div></div><button class="mood" id="breathBtn" type="button">Start a calm minute</button><div class="result" id="breathText">No rush. Just one breath.</div></article>
 </section>
-<section class="panel note-wall" style="margin-top:18px">
- <div class="panelhead"><h3>Little notes between us</h3><span class="tag">A TINY NOTE WALL</span></div>
- <p class="wall-intro">Leave a kind thought, a song mood, or a little hello. It stays on this device.</p>
- <form class="chatform" id="wallForm"><input id="wallInput" maxlength="120" placeholder="Leave a little note…" aria-label="Write a note"><button class="send" type="submit">Pin it</button></form>
- <div class="wall-notes" id="wallNotes"><div class="wall-note">🌷 You made it here. That's a lovely start.</div></div>
-</section>
+<section class="panel" style="margin-top:15px"><div class="panelhead"><h3>Little notes between us</h3><span class="tag">A TINY NOTE WALL</span></div><p class="music-note">Leave a kind thought or a little hello. Notes stay in this page while it is open.</p><form class="chatform" id="wallForm"><input id="wallInput" maxlength="120" placeholder="Leave a little note…" aria-label="Write a note"><button class="send" type="submit">Pin it</button></form><div class="wall" id="wallNotes"><div class="wall-note">🌷 You made it here. That's a lovely start.</div></div></section>
 <div class="sectiontop"><h2>More good things</h2><p>Little moments. Big feelings.</p></div>
-<section class="notegrid"><article class="note"><span class="emoji">💌</span><h3>Send some love</h3><p>Think of someone who could use a kind message today. Be the reason they smile.</p></article><article class="note"><span class="emoji">🧸</span><h3>Take a soft break</h3><p>Unclench your jaw. Drop your shoulders. Drink a little water. You're doing okay.</p></article><article class="note"><span class="emoji">🌙</span><h3>Stay a little longer</h3><p>No rush to figure everything out. Some things become clear when you give them time.</p></article></section>
+<section class="notegrid"><article class="note"><div>💌</div><h3>Send some love</h3><p>Think of someone who could use a kind message today. Be the reason they smile.</p></article><article class="note"><div>🧸</div><h3>Take a soft break</h3><p>Unclench your jaw. Drop your shoulders. Drink a little water. You're doing okay.</p></article><article class="note"><div>🌙</div><h3>Stay a little longer</h3><p>No rush to figure everything out. Some things become clear when you give them time.</p></article></section>
 <footer><span>made with warmth & a little daydreaming ♡</span><span>little joy club · come as you are</span></footer>
 </div>
 <script>
-const moodWords={sunny:"Keep that little sunshine. You deserve every bit of happiness coming your way. And hey, share a little of it. ☀️",soft:"It's okay to be tender. You don't have to toughen up every part of yourself. Soft is lovely. 🌷",tired:"You have permission to pause. The world can wait a moment. Rest isn't falling behind. ☁️",blue:"I'm glad you stopped by. You don't need to pretend you're okay here. Take one breath, then another. One small step is enough. 💙",chaos:"One thing at a time, lovely human. You don't have to untangle the whole day in one go. Start with a sip of water. 🌀"};
-document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mood]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('moodReply').textContent=moodWords[b.dataset.mood]}));\ndocument.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>setRadioMood(({sunny:'happy',soft:'calm',tired:'sleep',blue:'calm',chaos:'focus'})[b.dataset.mood])));\n
-const replies=[["I'm glad you told me. What's one little thing that would make the next hour easier?","That sounds like a lot to carry. Be kind to yourself while you figure it out. 🌿","Tiny wins count too. What went even a little bit right today?","Sending a pocket-sized hug. No pressure to have the perfect words. 🤍","Maybe take a breath and tell me just one thing on your mind."],["hi","Heyyy! Glad you're here. What's the vibe today? ☀️"],["sad","I'm sorry it's a heavy day. You don't have to fix the feeling right now. I'm here for a little chat. 🤍"],["happy","Ahh, I love that for you! Hold onto this moment. What made you smile? ✨"],["tired","Rest mode activated. You deserve a pause, not another task. ☁️"]];
-const box=document.getElementById('chatbox');function addBubble(t,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight}
-document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getEleme// Joy Radio: mood stations, manual controls, shuffle and automatic rotation.
-const joyAudio=document.getElementById('joyAudio'),musicButton=document.getElementById('musicToggle'),musicLabel=document.getElementById('musicLabel');
-const tracks={
- calm:[
- {name:'Piano Dreamscape',artist:'Alexander Blu · dreamy ambient piano',url:'https://orangefreesounds.com/wp-content/uploads/2024/05/Free-relaxing-instrumental-music.mp3',credit:'<a href="https://orangefreesounds.com/free-relaxing-instrumental-music/" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'🌿'},
- {name:'Placid Ambient',artist:'MusicLFiles · peaceful piano & synth',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Placid_Ambient_by_MusicLFiles.ogg',credit:'<a href="https://commons.wikimedia.org/wiki/File:Placid_Ambient_by_MusicLFiles.ogg" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'🍃'},
- {name:'Solace',artist:'Scott Buckley · contemplative piano',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Scott_Buckley_-_Solace.oga',credit:'<a href="https://commons.wikimedia.org/wiki/File:Scott_Buckley_-_Solace.oga" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'🕊️'}],
- happy:[
- {name:'Wholesome',artist:'Kevin MacLeod · warm, gentle cinematic',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Wholesome_by_Kevin_MacLeod.ogg',credit:'<a href="https://commons.wikimedia.org/wiki/File:Wholesome_by_Kevin_MacLeod.ogg" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'☀️'},
- {name:'Piano and Beat',artist:'Wiki Learning · light piano',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Piano_and_beat.ogg',credit:'<a href="https://commons.wikimedia.org/wiki/File:Piano_and_beat.ogg" target="_blank" rel="noopener">Source & permission</a>',emoji:'🌼'}],
- focus:[
- {name:'Ambiment',artist:'Kevin MacLeod · soft piano & synth texture',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Ambiment_(ISRC_USUAN1100630).mp3',credit:'<a href="https://commons.wikimedia.org/wiki/File:Ambiment_(ISRC_USUAN1100630).mp3" target="_blank" rel="noopener">Source · CC BY 3.0</a>',emoji:'📖'},
- {name:'Piano Dreamscape',artist:'Alexander Blu · slow ambient piano',url:'https://orangefreesounds.com/wp-content/uploads/2024/05/Free-relaxing-instrumental-music.mp3',credit:'<a href="https://orangefreesounds.com/free-relaxing-instrumental-music/" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'🪴'}],
- sleep:[
- {name:'Sleep',artist:'Scott Buckley · dreamy ambient piano',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Scott_Buckley_-_Sleep.oga',credit:'<a href="https://commons.wikimedia.org/wiki/File:Scott_Buckley_-_Sleep.oga" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'🌙'},
- {name:'Sleep · Piano-only mix',artist:'Scott Buckley · floating piano',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Scott_Buckley_-_Sleep_(piano-only_mix).oga',credit:'<a href="https://commons.wikimedia.org/wiki/File:Scott_Buckley_-_Sleep_(piano-only_mix).oga" target="_blank" rel="noopener">Source · CC BY 4.0</a>',emoji:'💤'}]};
-let radioMood='calm',radioIndex=0,shuffleRadio=false,seeking=false;
-const currentTimeEl=document.getElementById('currentTime'),totalTimeEl=document.getElementById('totalTime'),seek=document.getElementById('seekTrack');
-function currentTrack(){return tracks[radioMood][radioIndex]}
-function timeText(v){return Number.isFinite(v)?Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0'):'--:--'}
-function loadTrack(autoplay=false){const t=currentTrack();joyAudio.pause();joyAudio.src=t.url;joyAudio.load();document.getElementById('trackName').textContent=t.name;document.getElementById('trackArtist').textContent=t.artist;document.getElementById('albumArt').textContent=t.emoji;document.getElementById('trackCredit').innerHTML='Music: '+t.name+' · '+t.credit;seek.value=0;currentTimeEl.textContent='0:00';totalTimeEl.textContent='--:--';musicButton.textContent='▶';document.querySelector('.music').classList.remove('playing');musicLabel.textContent='Ready when you are · tap play';if(autoplay)playTrack()}
-function setRadioMood(mood){if(!tracks[mood])return;const playing=!joyAudio.paused;radioMood=mood;radioIndex=0;document.querySelectorAll('[data-radio-mood]').forEach(b=>b.classList.toggle('active',b.dataset.radioMood===mood));loadTrack(playing)}
-async function playTrack(){try{await joyAudio.play()}catch(e){musicLabel.textContent='This track did not load. Try Next or check your internet connection.'}}
-function nextTrack(auto=false){const list=tracks[radioMood];if(shuffleRadio&&list.length>1){let n;do{n=Math.floor(Math.random()*list.length)}while(n===radioIndex);radioIndex=n}else radioIndex=(radioIndex+1)%list.length;loadTrack(auto)}
-function prevTrack(){if(joyAudio.currentTime>4){joyAudio.currentTime=0;return}const list=tracks[radioMood];radioIndex=(radioIndex-1+list.length)%list.length;loadTrack(!joyAudio.paused)}
-document.querySelectorAll('[data-radio-mood]').forEach(b=>b.addEventListener('click',()=>setRadioMood(b.dataset.radioMood)));
-musicButton.addEventListener('click',()=>joyAudio.paused?playTrack():joyAudio.pause());
-document.getElementById('nextTrack').addEventListener('click',()=>nextTrack(!joyAudio.paused));
-document.getElementById('prevTrack').addEventListener('click',prevTrack);
-document.getElementById('shuffleTrack').addEventListener('click',e=>{shuffleRadio=!shuffleRadio;e.currentTarget.classList.toggle('active',shuffleRadio);musicLabel.textContent=shuffleRadio?'Shuffle is on · surprise me':'Shuffle is off · playing in order'});
-document.getElementById('volumeTrack').addEventListener('input',e=>joyAudio.volume=Number(e.target.value)/100);joyAudio.volume=.48;
-joyAudio.addEventListener('playing',()=>{document.querySelector('.music').classList.add('playing');musicButton.textContent='Ⅱ';musicButton.setAttribute('aria-label','Pause music');musicLabel.textContent='Now playing · '+currentTrack().name});
-joyAudio.addEventListener('pause',()=>{document.querySelector('.music').classList.remove('playing');musicButton.textContent='▶';musicButton.setAttribute('aria-label','Play music')});
-joyAudio.addEventListener('ended',()=>nextTrack(true));
-joyAudio.addEventListener('error',()=>{musicLabel.textContent='Could not load this track. Try Next, or check your internet connection.'});
-joyAudio.addEventListener('loadedmetadata',()=>totalTimeEl.textContent=timeText(joyAudio.duration));
-joyAudio.addEventListener('timeupdate',()=>{if(!seeking&&Number.isFinite(joyAudio.duration)&&joyAudio.duration){seek.value=joyAudio.currentTime/joyAudio.duration*100;currentTimeEl.textContent=timeText(joyAudio.currentTime);totalTimeEl.textContent=timeText(joyAudio.duration)}});
-seek.addEventListener('input',()=>{seeking=true;if(Number.isFinite(joyAudio.duration))joyAudio.currentTime=Number(seek.value)/100*joyAudio.duration});
-seek.addEventListener('change',()=>seeking=false);
-'musicToggle');
-const musicLabel=document.getElementById('musicLabel');
-joyAudio.addEventListener('playing',()=>{document.querySelector('.music').classList.add('playing');musicButton.textContent='Ⅱ';musicButton.setAttribute('aria-label','Pause soft music');musicLabel.textContent='Now playing · Piano Dreamscape — Alexander Blu';});
-joyAudio.addEventListener('pause',()=>{document.querySelector('.music').classList.remove('playing');musicButton.textContent='▶';musicButton.setAttribute('aria-label','Play soft music');musicLabel.textContent='Paused · your quiet moment is waiting';});
-joyAudio.addEventListener('error',()=>{musicLabel.textContent='Could not load the track. Check your internet connection and try again.';});
-musicButton.addEventListener('click',async()=>{if(joyAudio.paused){try{await joyAudio.play();}catch(error){musicLabel.textContent='Tap play again, or check your internet connection.';}}else{joyAudio.pause();}});
-
-const petalThoughts=["You are allowed to take the scenic route. 🌿","A soft heart is a strength, not a weakness. 🌷","Something lovely can still happen today. ☀️","You don't need to earn your rest. ☁️","Keep a little room for wonder. ✨","You are doing better than your inner critic says. 🤍"];
-document.getElementById('petalBtn').addEventListener('click',()=>{const n=petalThoughts[Math.floor(Math.random()*petalThoughts.length)];document.getElementById('petalResult').textContent=n;});
-let popped=0;document.querySelectorAll('.float-bubble').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('popped'))return;b.classList.add('popped');popped++;document.getElementById('bubbleScore').textContent='Popped: '+popped+' · lovely work';if(popped===5){setTimeout(()=>{document.querySelectorAll('.float-bubble').forEach(x=>x.classList.remove('popped'));popped=0;document.getElementById('bubbleScore').textContent='Fresh bubbles! Popped: 0';},900);}}));
-let breathTimer=null,breathEnd=0;document.getElementById('breathBtn').addEventListener('click',()=>{const orb=document.getElementById('breathOrb'),txt=document.getElementById('breathText'),btn=document.getElementById('breathBtn');if(breathTimer){clearInterval(breathTimer);breathTimer=null;orb.classList.remove('breathing');txt.textContent='Paused. You can return whenever you like.';btn.textContent='Start a calm minute';return;}orb.classList.add('breathing');btn.textContent='Pause breathing';breathEnd=Date.now()+60000;const tick=()=>{const left=Math.max(0,Math.ceil((breathEnd-Date.now())/1000));const phase=8-(left%8);txt.textContent=left?((phase<4)?'Breathe in gently…':'Breathe out slowly…')+' '+left+'s':'Lovely. You made space for yourself. 🤍';if(!left){clearInterval(breathTimer);breathTimer=null;orb.classList.remove('breathing');btn.textContent='Start a calm minute';}};tick();breathTimer=setInterval(tick,1000);});
-const wall=document.getElementById('wallNotes');document.getElementById('wallForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('wallInput'),v=input.value.trim();if(!v)return;const note=document.createElement('div');note.className='wall-note';note.textContent='💌 '+v;wall.prepend(note);input.value='';while(wall.children.length>9)wall.lastElementChild.remove();});
-</script></body></html>
+'use strict';
+// Small original soundscapes: gentle pads and plucked notes generated locally with Web Audio.
+const stations={
+ calm:{title:'Soft garden',artist:'Warm piano-like plucks · gentle green tones',emoji:'🌿',tempo:0.24,notes:[261.63,329.63,392,493.88]},
+ happy:{title:'Sunlit morning',artist:'Light, warm and quietly cheerful',emoji:'☀️',tempo:0.34,notes:[293.66,369.99,440,587.33]},
+ focus:{title:'Quiet pages',artist:'Slow, steady ambient tones',emoji:'📖',tempo:0.18,notes:[220,261.63,329.63,392]},
+ sleep:{title:'Moonlight',artist:'Deep, slow and floaty',emoji:'🌙',tempo:0.12,notes:[174.61,220,261.63,329.63]}
+};
+let station='calm',playing=false,shuffle=false,audioCtx=null,master=null,loopTimer=null,step=0,voices=[];
+const $=id=>document.getElementById(id);
+function makeAudio(){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){$('musicLabel').textContent='Audio is not supported in this browser.';return false}
+ if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=0.0001;master.connect(audioCtx.destination)}
+ return true;
+}
+function tone(freq,when,duration,volume,type='sine'){
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+ osc.type=type;osc.frequency.setValueAtTime(freq,when);filter.type='lowpass';filter.frequency.value=1600;
+ gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.12);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+ osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.05);
+}
+function playStep(){
+ if(!playing||!audioCtx)return;
+ const s=stations[station],now=audioCtx.currentTime;
+ const chord=[s.notes[step%4],s.notes[(step+2)%4],s.notes[(step+1)%4]];
+ tone(chord[0]/2,now,3.8,.035,'sine');tone(chord[1]/2,now,3.2,.018,'triangle');
+ tone(chord[2],now+.08,1.8,.022,'sine');
+ if(step%2===0)tone(chord[0]*2,now+.22,1.1,.012,'sine');
+ step++;
+}
+async function startRadio(){
+ if(!makeAudio())return;
+ try{await audioCtx.resume();playing=true;master.gain.cancelScheduledValues(audioCtx.currentTime);master.gain.setTargetAtTime(Number($('volumeTrack').value)/100*.32,audioCtx.currentTime,.35);$('musicToggle').textContent='Ⅱ';$('musicLabel').textContent='Playing · '+stations[station].title;document.querySelector('.music').classList.add('playing');playStep();loopTimer=setInterval(playStep,stations[station].tempo*4000)}catch(e){$('musicLabel').textContent='Tap play again to allow audio.'}
+}
+function stopRadio(){playing=false;if(loopTimer){clearInterval(loopTimer);loopTimer=null}if(audioCtx&&master){master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.15)}$('musicToggle').textContent='▶';$('musicLabel').textContent='Paused · your quiet moment is waiting';document.querySelector('.music').classList.remove('playing')}
+function chooseStation(name){const wasPlaying=playing;if(playing)stopRadio();station=name;step=0;const s=stations[name];$('trackName').textContent=s.title;$('trackArtist').textContent=s.artist;$('albumArt').textContent=s.emoji;document.querySelectorAll('[data-station]').forEach(b=>b.classList.toggle('active',b.dataset.station===name));$('musicLabel').textContent='Selected · '+s.title;if(wasPlaying)startRadio()}
+$('musicToggle').addEventListener('click',()=>playing?stopRadio():startRadio());
+$('nextTrack').addEventListener('click',()=>{const names=Object.keys(stations);let i=names.indexOf(station);i=shuffle?Math.floor(Math.random()*names.length):(i+1)%names.length;chooseStation(names[i])});
+$('prevTrack').addEventListener('click',()=>{const names=Object.keys(stations);let i=(names.indexOf(station)-1+names.length)%names.length;chooseStation(names[i])});
+$('shuffleTrack').addEventListener('click',()=>{shuffle=!shuffle;$('shuffleTrack').classList.toggle('active',shuffle);$('musicLabel').textContent=shuffle?'Shuffle is on · next station is a surprise':'Shuffle is off · stations in order'});
+document.querySelectorAll('[data-station]').forEach(b=>b.addEventListener('click',()=>chooseStation(b.dataset.station)));
+$('volumeTrack').addEventListener('input',e=>{if(master&&audioCtx&&playing)master.gain.setTargetAtTime(Number(e.target.value)/100*.32,audioCtx.currentTime,.08)});
+window.addEventListener('pagehide',()=>{if(loopTimer)clearInterval(loopTimer);if(audioCtx)audioCtx.close()});
+// Mood check-in
+const moodWords={sunny:"Keep that little sunshine. You deserve every bit of happiness coming your way. ☀️",soft:"It's okay to be tender. Soft is lovely. 🌷",tired:"You have permission to pause. Rest isn't falling behind. ☁️",blue:"You don't need to pretend you're okay here. One small step is enough. 💙",chaos:"One thing at a time. Start with a sip of water. 🌀"};
+document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mood]').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('moodReply').textContent=moodWords[b.dataset.mood]}));
+// Friendly local chat
+const replies={hi:"Heyyy! Glad you're here. What's the vibe today? ☀️",sad:"I'm sorry it's a heavy day. You don't have to fix the feeling right now. 🤍",happy:"Ahh, I love that for you! What made you smile? ✨",tired:"Rest mode activated. You deserve a pause, not another task. ☁️",default:["I'm glad you told me. What's one little thing that would make the next hour easier?","Tiny wins count too. What went even a little bit right today?","Sending a pocket-sized hug. No pressure to have the perfect words. 🤍","Maybe take a breath and tell me just one thing on your mind."]};
+function addBubble(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('chatbox').appendChild(d);$('chatbox').scrollTop=$('chatbox').scrollHeight}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=$('chatInput'),v=input.value.trim();if(!v)return;addBubble(v,'you');input.value='';const l=v.toLowerCase();let answer=replies.default;if(l.includes('hi')||l.includes('hello'))answer=replies.hi;else if(l.includes('sad')||l.includes('bad')||l.includes('low'))answer=replies.sad;else if(l.includes('happy')||l.includes('great'))answer=replies.happy;else if(l.includes('tired')||l.includes('sleep'))answer=replies.tired;if(Array.isArray(answer))answer=answer[Math.floor(Math.random()*answer.length)];setTimeout(()=>addBubble(answer,'bot'),300)});
+// Little reminders
+const reminders=["You don't have to bloom every day. Rest is part of growing. 🌱","You can begin again, as many times as you need. 🌷","Something lovely may be waiting in an ordinary day. ☀️","You matter on productive days and slow ones. 🤍","You are not behind in your own life. 🌿","Let today be simple. That can be enough. ☁️"];
+$('newReminder').addEventListener('click',()=>{$('reminder').textContent=reminders[Math.floor(Math.random()*reminders.length)]});
+// Petal picker
+const petals=["You are allowed to take the scenic route. 🌿","A soft heart is a strength. 🌷","Something lovely can still happen today. ☀️","You don't need to earn your rest. ☁️","Keep a little room for wonder. ✨","You are doing better than your inner critic says. 🤍"];
+$('petalBtn').addEventListener('click',()=>{$('petalResult').textContent=petals[Math.floor(Math.random()*petals.length)]});
+// Bubble pop
+let popped=0;document.querySelectorAll('.bubble-pop').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('popped'))return;b.classList.add('popped');popped++;$('bubbleScore').textContent='Popped: '+popped+' · lovely work';if(popped===5){setTimeout(()=>{document.querySelectorAll('.bubble-pop').forEach(x=>x.classList.remove('popped'));popped=0;$('bubbleScore').textContent='Fresh bubbles! Popped: 0'},800)}}));
+// Breathing timer
+let breathTimer=null,breathEnd=0;
+$('breathBtn').addEventListener('click',()=>{const orb=$('breathOrb'),txt=$('breathText'),btn=$('breathBtn');if(breathTimer){clearInterval(breathTimer);breathTimer=null;orb.classList.remove('go');txt.textContent='Paused. Return whenever you like.';btn.textContent='Start a calm minute';return}orb.classList.add('go');btn.textContent='Pause breathing';breathEnd=Date.now()+60000;const tick=()=>{const left=Math.max(0,Math.ceil((breathEnd-Date.now())/1000)),phase=8-(left%8);txt.textContent=left?((phase<4)?'Breathe in gently… ':'Breathe out slowly… ')+left+'s':'Lovely. You made space for yourself. 🤍';if(!left){clearInterval(breathTimer);breathTimer=null;orb.classList.remove('go');btn.textContent='Start a calm minute'}};tick();breathTimer=setInterval(tick,1000)});
+// Note wall
+$('wallForm').addEventListener('submit',e=>{e.preventDefault();const input=$('wallInput'),v=input.value.trim();if(!v)return;const note=document.createElement('div');note.className='wall-note';note.textContent='💌 '+v;$('wallNotes').prepend(note);input.value='';while($('wallNotes').children.length>9)$('wallNotes').lastElementChild.remove()});
+</script>
+</body></html>
