@@ -1,18 +1,18 @@
-# Dear Little Things ♡
+# Little Joy Club ✿
 
-A warm, interactive little corner of the internet for heartfelt notes, gentle reminders, and the small moments worth keeping.
+A soft, cosy corner of the internet for good vibes.
 
-## Features
-- Three interactive notes: a heartfelt note, a message for someone you miss, and a memory prompt.
-- Random gentle reminders.
-- Copy any note to share.
-- Responsive, accessible modal interactions.
-- Static HTML/CSS/JS. No backend, account, API key, or tracking.
+## Inside
+- **Joy Radio:** an optional, original ambient soundscape generated in the browser after the visitor presses play.
+- **Mood check-in:** choose how you feel and get a gentle response.
+- **A little chat:** a lightweight local chat companion with built-in replies.
+- **Little reminders:** discover fresh kind words.
+- Responsive, warm, soft UI for mobile and desktop.
+
+## Privacy and limitations
+This is a static site. The chat is a playful built-in companion, not a live human or cloud AI chat; messages are not sent to a server. No accounts or tracking are used. The soundscape is synthesized locally and does not stream copyrighted music.
 
 ## Run locally
-Open `index.html` in any modern browser.
+Open `index.html` in a modern browser. Enable GitHub Pages from `main` and the repository root to publish.
 
-## Deploy
-Enable GitHub Pages from `main` and the repository root.
-
-Made with care, for the people who matter.
+Made with warmth & a little daydreaming.
